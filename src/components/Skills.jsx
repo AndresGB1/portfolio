@@ -4,34 +4,24 @@ import { useRef } from 'react'
 
 const skillCategories = [
   {
-    title: 'Lenguajes de Programación',
-    icon: '💻',
-    skills: ['Java', 'Python', 'JavaScript', 'TypeScript', 'SQL'],
-  },
-  {
-    title: 'Backend & APIs',
+    title: 'Backend',
     icon: '⚙️',
-    skills: ['Spring Boot', 'Flask', 'FastAPI', 'RESTful APIs', 'GraphQL', 'Microservicios'],
+    skills: ['Java', 'Spring Boot', 'Hibernate', 'APIs REST', 'GraphQL', 'Microservicios'],
   },
   {
-    title: 'Cloud & DevOps',
+    title: 'Cloud & Infraestructura',
     icon: '☁️',
-    skills: ['AWS (EC2, S3, Lambda)', 'Azure', 'Docker', 'Kubernetes', 'Terraform', 'CI/CD'],
+    skills: ['AWS (EC2, S3, Lambda, SQS, IAM)', 'Terraform', 'Docker', 'Kubernetes', 'CI/CD'],
   },
   {
-    title: 'Bases de Datos',
+    title: 'Datos & Mensajería',
     icon: '🗄️',
-    skills: ['PostgreSQL', 'MySQL', 'MongoDB', 'SQL Server'],
+    skills: ['MySQL', 'PostgreSQL', 'Kafka', 'Redis'],
   },
   {
-    title: 'Frontend',
-    icon: '🎨',
-    skills: ['React', 'HTML/CSS', 'Tailwind CSS', 'Bootstrap'],
-  },
-  {
-    title: 'Herramientas & Metodologías',
-    icon: '🛠️',
-    skills: ['Git/GitHub', 'Linux', 'Scrum/Agile', 'Jira', 'Testing'],
+    title: 'Observabilidad & Otros',
+    icon: '📈',
+    skills: ['CloudWatch', 'Datadog', 'Python', 'React'],
   },
 ]
 

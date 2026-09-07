@@ -60,31 +60,7 @@ const experiences = [
     technologies: ['AWS', 'Terraform', 'Docker', 'Kubernetes', 'CI/CD', 'Python'],
     current: false,
   },
-  {
-    title: 'Backend Developer',
-    company: 'SkillNet IT Experts',
-    location: 'Remoto',
-    period: 'Ago 2022 - Oct 2022',
-    description: [
-      'Funcionalidades backend en Java y Python cumpliendo los estándares de código del equipo',
-      'Flujos disciplinados de ramificación con Git y mayor cobertura de pruebas unitarias',
-    ],
-    technologies: ['Java', 'Python', 'Git', 'Testing'],
-    current: false,
-  },
-  {
-    title: 'FullStack Developer',
-    company: 'Roland Impresores',
-    location: 'Colombia',
-    period: 'May 2021 - Jul 2022',
-    description: [
-      'Desarrollo y mantenimiento de soluciones de software en Java y Python',
-      'Calidad de código mediante control de versiones y estrategias de ramificación',
-      'Trabajo con equipos interfuncionales para cumplir requisitos y entregar a tiempo',
-    ],
-    technologies: ['Java', 'Python', 'SQL', 'Git'],
-    current: false,
-  },
+ 
 ]
 
 const education = [
@@ -105,9 +81,7 @@ const education = [
 ]
 
 const certifications = [
-  { name: 'Professional Backend Programming', platform: 'Platzi', date: 'Mar 2022' },
-  { name: 'EF SET English Certificate 64/100 (C1 Advanced)', platform: 'EF SET', date: 'Mar 2022' },
-  { name: 'Setting up Development Environment in Linux', platform: 'Platzi', date: 'Ene 2021' },
+  { name: 'EF SET English Certificate — 64/100 (C1 Advanced)', platform: 'EF SET', date: 'Mar 2022' },
 ]
 
 export default function Experience() {
@@ -211,6 +185,14 @@ export default function Experience() {
               </div>
             </motion.div>
           ))}
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={isInView ? { opacity: 1 } : {}}
+            transition={{ duration: 0.6, delay: 0.9 }}
+            className="ml-8 md:ml-0 md:text-center text-slate-500 text-sm italic pt-2"
+          >
+            Antes: Backend Developer — SkillNet IT Experts (Ago – Oct 2022) · FullStack Developer — Roland Impresores (May 2021 – Jul 2022)
+          </motion.p>
         </div>
 
         {/* Education & Certifications */}

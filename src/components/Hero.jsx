@@ -12,22 +12,22 @@ export default function Hero() {
     <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden">
       {/* Background decoration */}
       <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl" />
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl" />
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl" />
+        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-500/5 rounded-full blur-3xl" />
       </div>
 
       <div className="section-container relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Text Content */}
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
+            initial={{ x: -24 }}
+            animate={{ x: 0 }}
+            transition={{ duration: 0.4 }}
           >
             <motion.p
-              initial={{ opacity: 0 }}
+              initial={false}
               animate={{ opacity: 1 }}
-              transition={{ delay: 0.2 }}
+              transition={{ delay: 0.05, duration: 0.35 }}
               className="text-blue-400 font-medium mb-4"
             >
               ¡Hola! 👋 Soy
@@ -40,18 +40,18 @@ export default function Hero() {
             </h1>
 
             <motion.h2
-              initial={{ opacity: 0 }}
+              initial={false}
               animate={{ opacity: 1 }}
-              transition={{ delay: 0.4 }}
+              transition={{ delay: 0.1, duration: 0.35 }}
               className="text-2xl md:text-3xl text-slate-300 mb-6"
             >
               Senior Backend / Cloud Engineer
             </motion.h2>
 
             <motion.p
-              initial={{ opacity: 0 }}
+              initial={false}
               animate={{ opacity: 1 }}
-              transition={{ delay: 0.6 }}
+              transition={{ delay: 0.15, duration: 0.35 }}
               className="text-slate-400 text-lg mb-8 max-w-lg"
             >
               Más de 5 años construyendo servicios backend en Java y Spring Boot sobre AWS.
@@ -61,9 +61,9 @@ export default function Hero() {
 
             {/* Highlights */}
             <motion.div
-              initial={{ opacity: 0 }}
+              initial={false}
               animate={{ opacity: 1 }}
-              transition={{ delay: 0.8 }}
+              transition={{ delay: 0.2, duration: 0.35 }}
               className="flex flex-wrap gap-4 mb-8"
             >
               {highlights.map((item, index) => (
@@ -79,9 +79,9 @@ export default function Hero() {
 
             {/* CTA Buttons */}
             <motion.div
-              initial={{ opacity: 0 }}
+              initial={false}
               animate={{ opacity: 1 }}
-              transition={{ delay: 1 }}
+              transition={{ delay: 0.25, duration: 0.35 }}
               className="flex flex-wrap gap-4"
             >
               <a href="#contact" className="btn-primary">
@@ -97,9 +97,9 @@ export default function Hero() {
 
             {/* Social Links */}
             <motion.div
-              initial={{ opacity: 0 }}
+              initial={false}
               animate={{ opacity: 1 }}
-              transition={{ delay: 1.2 }}
+              transition={{ delay: 0.3, duration: 0.35 }}
               className="flex gap-4 mt-8"
             >
               {[
@@ -124,9 +124,9 @@ export default function Hero() {
 
           {/* Profile Image / Visual */}
           <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
+            initial={{ x: 24 }}
+            animate={{ x: 0 }}
+            transition={{ duration: 0.4, delay: 0.1 }}
             className="relative hidden lg:block"
           >
             <div className="relative w-80 h-80 mx-auto">
@@ -174,9 +174,9 @@ export default function Hero() {
 
         {/* Scroll indicator */}
         <motion.div
-          initial={{ opacity: 0 }}
+          initial={false}
           animate={{ opacity: 1 }}
-          transition={{ delay: 1.5 }}
+          transition={{ delay: 0.35, duration: 0.35 }}
           className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
         >
           <motion.a

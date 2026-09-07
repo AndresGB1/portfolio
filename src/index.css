@@ -1,46 +1,86 @@
 @import "tailwindcss";
 
-@layer base {
-  :root {
-    --gradient-start: #0f172a;
-    --gradient-end: #1e293b;
-    --accent-primary: #3b82f6;
-    --accent-secondary: #8b5cf6;
-    --text-primary: #f8fafc;
-    --text-secondary: #94a3b8;
-  }
+/* Paleta: tinta neutra + un solo acento ámbar.
+   Se redefinen los tokens de Tailwind para reskinear todo el sitio
+   sin tocar las clases de cada componente. */
+@theme {
+  /* Neutros */
+  --color-slate-950: #050607;
+  --color-slate-900: #0a0b0d;
+  --color-slate-800: #121417;
+  --color-slate-700: #212429;
+  --color-slate-600: #31353b;
+  --color-slate-500: #6b7078;
+  --color-slate-400: #969ba2;
+  --color-slate-300: #c5cad0;
+  --color-slate-200: #e2e5e9;
+  --color-slate-100: #f1f3f5;
 
-  html {
-    scroll-behavior: smooth;
-  }
+  /* Acento único (ámbar) — blue-* y purple-* colapsan al mismo tono
+     para eliminar el degradado azul→morado de plantilla */
+  --color-blue-300: #f6c983;
+  --color-blue-400: #efad52;
+  --color-blue-500: #e2932c;
+  --color-blue-600: #c87d1c;
+  --color-purple-300: #f6c983;
+  --color-purple-400: #efad52;
+  --color-purple-500: #e2932c;
+  --color-purple-600: #c87d1c;
+
+  /* Estado "Actual": verde apagado, que no compita con el acento */
+  --color-green-400: #8fbf8a;
+  --color-green-500: #6f9f6a;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
 
   body {
-    @apply bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white min-h-screen;
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #0a0b0d;
+    color: #c5cad0;
+    min-height: 100vh;
     margin: 0;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
   }
+
+  ::selection { background: #e2932c; color: #0a0b0d; }
 }
 
 @layer components {
   .section-container {
-    @apply max-w-6xl mx-auto px-6 py-20;
+    @apply max-w-6xl mx-auto px-6 py-24;
   }
 
+  /* Antes: degradado azul→morado. Ahora: acento sólido. */
   .gradient-text {
-    @apply bg-gradient-to-r from-blue-400 via-purple-400 to-blue-400 bg-clip-text text-transparent;
+    color: #efad52;
   }
 
+  /* Superficie plana con borde fino en vez de degradado + blur */
   .card-gradient {
-    @apply bg-gradient-to-br from-slate-800/50 to-slate-900/50 backdrop-blur-sm;
+    background-color: #101215;
   }
 
   .btn-primary {
-    @apply px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-500 rounded-lg font-semibold 
-           transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/25 hover:scale-105;
+    @apply px-6 py-3 rounded-lg font-semibold transition-colors duration-200;
+    background-color: #e2932c;
+    color: #0a0b0d;
   }
+  .btn-primary:hover { background-color: #efad52; }
 
   .skill-badge {
-    @apply px-4 py-2 rounded-full text-sm font-medium transition-all duration-300
-           bg-slate-700/50 border border-slate-600/50 hover:border-blue-400/50 hover:bg-slate-700;
+    @apply px-4 py-2 rounded-full text-sm font-medium transition-colors duration-200
+           bg-slate-800 border border-slate-700 hover:border-slate-600;
   }
+}
+
+/* Si el sistema pide menos movimiento, nada queda oculto esperando una animación */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  [style*="opacity: 0"] { opacity: 1 !important; }
 }
