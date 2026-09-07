@@ -83,7 +83,7 @@ const es = {
     labels: { email: 'Email', location: 'Ubicación', linkedin: 'LinkedIn', github: 'GitHub' },
     location: 'Bogotá, Colombia',
     available: 'Disponible para trabajo remoto',
-    form: { name: 'Nombre', email: 'Email', message: 'Mensaje', send: 'Enviar mensaje', sent: '¡Abriendo tu correo!' },
+    form: { name: 'Nombre', email: 'Email', message: 'Mensaje', send: 'Enviar mensaje', sent: '¡Abriendo tu correo!', placeholder: 'Cuéntame sobre el rol o el proyecto...' },
   },
   footer: { rights: 'Todos los derechos reservados.', built: 'Hecho con React y Tailwind' },
 }
@@ -167,7 +167,7 @@ const en = {
     labels: { email: 'Email', location: 'Location', linkedin: 'LinkedIn', github: 'GitHub' },
     location: 'Bogotá, Colombia',
     available: 'Available for remote work',
-    form: { name: 'Name', email: 'Email', message: 'Message', send: 'Send message', sent: 'Opening your mail app!' },
+    form: { name: 'Name', email: 'Email', message: 'Message', send: 'Send message', sent: 'Opening your mail app!', placeholder: 'Tell me about the role or project...' },
   },
   footer: { rights: 'All rights reserved.', built: 'Built with React and Tailwind' },
 }

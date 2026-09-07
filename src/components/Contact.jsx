@@ -160,7 +160,7 @@ export default function Contact() {
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   rows={5}
                   className="w-full px-4 py-3 rounded-lg bg-slate-800/50 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition-colors resize-none"
-                  placeholder="Cuéntame sobre tu proyecto o propuesta..."
+                  placeholder={t.contact.form.placeholder}
                   required
                 />
               </div>

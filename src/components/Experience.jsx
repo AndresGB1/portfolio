@@ -110,15 +110,13 @@ export default function Experience() {
               </div>
             </motion.div>
           ))}
-          <motion.p
-            initial={false}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.9 }}
-            className="ml-8 md:ml-0 md:text-center text-slate-500 text-sm italic pt-2"
-          >
-            {t.experience.earlier}
-          </motion.p>
         </div>
+
+        {/* Roles anteriores: fuera del contenedor del timeline para que
+            la línea vertical no lo atraviese */}
+        <p className="text-slate-500 text-sm italic text-center max-w-3xl mx-auto -mt-6 mb-20 px-4 leading-relaxed">
+          {t.experience.earlier}
+        </p>
 
         {/* Education & Certifications */}
         <div className="grid md:grid-cols-2 gap-8 mt-16">

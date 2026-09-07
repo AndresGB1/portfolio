@@ -53,9 +53,7 @@ export default function Hero() {
               transition={{ delay: 0.15, duration: 0.35 }}
               className="text-slate-400 text-lg mb-8 max-w-lg"
             >
-              Más de 5 años construyendo servicios backend en Java y Spring Boot sobre AWS.
-              Diseño APIs REST y microservicios, optimizo bases de datos relacionales y
-              construyo pipelines orientados a eventos con Kafka, SQS y Lambda.
+              {t.hero.pitch}
             </motion.p>
 
             {/* Highlights */}
