@@ -103,8 +103,7 @@ export default function Projects() {
             <span className="gradient-text">Proyectos Destacados</span>
           </h2>
           <p className="text-slate-400 text-lg max-w-2xl mx-auto">
-            Una selección de proyectos que demuestran mis habilidades en desarrollo backend, 
-            ingeniería de datos y soluciones cloud.
+            Una selección de proyectos en backend, infraestructura cloud y APIs.
           </p>
         </motion.div>
 

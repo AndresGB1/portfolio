@@ -5,58 +5,84 @@ import { Briefcase, Calendar, MapPin, GraduationCap, Award } from 'lucide-react'
 
 const experiences = [
   {
-    title: 'FullStack Engineer',
-    company: 'Bioagrícola del Llano',
+    title: 'Software Engineer',
+    company: 'AgileEngine — cliente: Mark43',
     location: 'Remoto',
-    period: 'Ene 2023 - Presente',
+    period: 'Jun 2026 - Presente',
     description: [
-      'Desarrollo de interfaces de usuario e implementación de lógica de negocio usando React',
-      'Diseño e implementación de microservicios con Java y Spring Boot',
-      'Integración con APIs RESTful y GraphQL para consumo de servicios',
-      'Trabajo con bases de datos relacionales y consultas SQL complejas',
+      'Servicios backend en Java para Mark43, plataforma SaaS de seguridad pública usada por agencias de policía a gran escala',
+      'Endurecimiento de seguridad en los flujos de autenticación y control de acceso',
+      'Interfaces React/Redux sobre las APIs de la plataforma',
+      'Operación de cargas de trabajo sobre AWS y Kubernetes',
     ],
-    technologies: ['React', 'Java', 'Spring Boot', 'Microservicios', 'SQL', 'GraphQL'],
+    technologies: ['Java', 'Spring Boot', 'AWS', 'Kubernetes', 'React', 'Redux'],
     current: true,
   },
   {
-    title: 'DevOps Engineer',
+    title: 'Software Engineer',
+    company: 'Digital Profit — cliente: Seguros Bolívar',
+    location: 'Bogotá, Colombia',
+    period: 'Feb 2026 - Jul 2026',
+    description: [
+      'Ingeniero full-stack en El Libertador, una de las plataformas core de pólizas de la aseguradora',
+      'Servicios sobre AWS con Lambda, SQS y S3 para mover carga pesada a pipelines asíncronos',
+      'Infraestructura cloud aprovisionada de forma declarativa con Terraform',
+      'Observabilidad de los servicios con AWS CloudWatch',
+    ],
+    technologies: ['Java', 'AWS Lambda', 'SQS', 'S3', 'Terraform', 'CloudWatch'],
+    current: false,
+  },
+  {
+    title: 'FullStack / Backend Engineer',
+    company: 'Bioagrícola del Llano',
+    location: 'Remoto',
+    period: 'Ene 2023 - Feb 2026',
+    description: [
+      'Microservicios backend en Java Spring Boot con la lógica de negocio core',
+      'APIs REST construidas y optimizadas; menores tiempos de respuesta vía modelo de datos y queries',
+      'GraphQL integrado en servicios internos para reducir el overfetching',
+      'Mayor estabilidad de despliegues con versionado estandarizado y pruebas automatizadas',
+    ],
+    technologies: ['Java', 'Spring Boot', 'GraphQL', 'React', 'PostgreSQL', 'MySQL'],
+    current: false,
+  },
+  {
+    title: 'DevOps / Cloud Engineer',
     company: 'JalaSoft',
     location: 'Remoto',
     period: 'Sep 2022 - Feb 2023',
     description: [
-      'Implementación de pipelines CI/CD usando GitHub y Docker para aplicaciones React, Spring Boot y Python',
-      'Gestión de infraestructura en AWS: EC2, S3 y Lambda',
-      'Despliegue y orquestación de contenedores con Docker y Kubernetes',
-      'Desarrollo de scripts Terraform para automatización de infraestructura cloud',
+      'Pipelines CI/CD con GitHub Actions para aplicaciones React, Python y Spring Boot',
+      'Infraestructura AWS: EC2, S3, Lambda, Security Groups e IAM',
+      'Módulos Terraform para automatizar el aprovisionamiento',
+      'Menores tiempos de despliegue y menor costo de infraestructura',
     ],
-    technologies: ['AWS', 'Docker', 'Kubernetes', 'Terraform', 'CI/CD', 'Python'],
+    technologies: ['AWS', 'Terraform', 'Docker', 'Kubernetes', 'CI/CD', 'Python'],
     current: false,
   },
   {
     title: 'Backend Developer',
-    company: 'Proyectos de Datos',
+    company: 'SkillNet IT Experts',
     location: 'Remoto',
-    period: 'Mar 2022 - Ago 2022',
+    period: 'Ago 2022 - Oct 2022',
     description: [
-      'Desarrollo de APIs RESTful con Python (Flask/FastAPI)',
-      'Procesamiento y transformación de datos con Python y SQL',
-      'Integración con servicios cloud de AWS y Azure',
-      'Automatización de procesos y scripts para manejo de datos',
+      'Funcionalidades backend en Java y Python cumpliendo los estándares de código del equipo',
+      'Flujos disciplinados de ramificación con Git y mayor cobertura de pruebas unitarias',
     ],
-    technologies: ['Python', 'Flask', 'SQL', 'AWS', 'Azure', 'APIs REST'],
+    technologies: ['Java', 'Python', 'Git', 'Testing'],
     current: false,
   },
   {
     title: 'FullStack Developer',
-    company: 'SkillNet IT EXPERTS',
-    location: 'Remoto',
-    period: 'Ago 2022 - Oct 2022',
+    company: 'Roland Impresores',
+    location: 'Colombia',
+    period: 'May 2021 - Jul 2022',
     description: [
-      'Desarrollo y mantenimiento de soluciones de software con Java y Python',
-      'Alineación con las últimas tecnologías y estándares de código',
-      'Control de versiones con GitHub y estrategias de branching',
+      'Desarrollo y mantenimiento de soluciones de software en Java y Python',
+      'Calidad de código mediante control de versiones y estrategias de ramificación',
+      'Trabajo con equipos interfuncionales para cumplir requisitos y entregar a tiempo',
     ],
-    technologies: ['Java', 'Python', 'GitHub', 'Agile'],
+    technologies: ['Java', 'Python', 'SQL', 'Git'],
     current: false,
   },
 ]
@@ -65,7 +91,7 @@ const education = [
   {
     title: 'Ingeniería de Sistemas',
     institution: 'Universidad El Bosque',
-    period: '2020 - 2025',
+    period: '2020 - 2024',
     description: 'Ingeniero de Sistemas graduado',
     type: 'education',
   },
@@ -106,7 +132,7 @@ export default function Experience() {
             <span className="gradient-text">Experiencia Laboral</span>
           </h2>
           <p className="text-slate-400 text-lg max-w-2xl mx-auto">
-            Mi trayectoria profesional en desarrollo de software y DevOps.
+            Cinco años construyendo y operando servicios backend en producción.
           </p>
         </motion.div>
 

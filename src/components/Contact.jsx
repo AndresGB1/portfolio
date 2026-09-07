@@ -7,8 +7,8 @@ const contactInfo = [
   {
     icon: Mail,
     label: 'Email',
-    value: 'afgalvisb@gmail.com',
-    href: 'mailto:afgalvisb@gmail.com',
+    value: 'a.galvisbolivar@gmail.com',
+    href: 'mailto:a.galvisbolivar@gmail.com',
   },
   {
     icon: MapPin,
@@ -38,10 +38,15 @@ export default function Contact() {
 
   const handleSubmit = (e) => {
     e.preventDefault()
-    // Aquí iría la lógica de envío del formulario
-    // Por ahora simularemos un envío exitoso
+    // Sin backend (GitHub Pages es estático): abrimos el cliente de correo
+    // con el mensaje ya redactado. Nada se pierde en silencio.
+    const subject = encodeURIComponent(`Contacto desde el portafolio — ${formData.name}`)
+    const body = encodeURIComponent(
+      `${formData.message}\n\n—\n${formData.name}\n${formData.email}`
+    )
+    window.location.href = `mailto:a.galvisbolivar@gmail.com?subject=${subject}&body=${body}`
     setIsSubmitted(true)
-    setTimeout(() => setIsSubmitted(false), 3000)
+    setTimeout(() => setIsSubmitted(false), 4000)
   }
 
   return (
@@ -78,9 +83,8 @@ export default function Contact() {
               Hablemos sobre tu proyecto
             </h3>
             <p className="text-slate-400 mb-8">
-              Estoy disponible para oportunidades de trabajo remoto en desarrollo backend, 
-              ingeniería de datos y soluciones cloud. También me interesan proyectos freelance 
-              relacionados con ETL, APIs y arquitectura de datos.
+              Estoy abierto a oportunidades remotas como ingeniero backend o cloud: Java,
+              Spring Boot, AWS, microservicios y APIs REST.
             </p>
 
             <div className="space-y-4">

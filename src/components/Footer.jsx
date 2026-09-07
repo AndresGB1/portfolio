@@ -4,7 +4,7 @@ import { Github, Linkedin, Mail, Heart } from 'lucide-react'
 const socialLinks = [
   { icon: Github, href: 'https://github.com/AndresGB1', label: 'GitHub' },
   { icon: Linkedin, href: 'https://www.linkedin.com/in/andresgalvisbolivar/', label: 'LinkedIn' },
-  { icon: Mail, href: 'mailto:andresfgalvisb@gmail.com', label: 'Email' },
+  { icon: Mail, href: 'mailto:a.galvisbolivar@gmail.com', label: 'Email' },
 ]
 
 const navLinks = [

@@ -6,7 +6,7 @@ const skillCategories = [
   {
     title: 'Lenguajes de Programación',
     icon: '💻',
-    skills: ['Python', 'Java', 'JavaScript', 'TypeScript', 'SQL'],
+    skills: ['Java', 'Python', 'JavaScript', 'TypeScript', 'SQL'],
   },
   {
     title: 'Backend & APIs',
@@ -73,8 +73,7 @@ export default function Skills() {
             <span className="gradient-text">Habilidades Técnicas</span>
           </h2>
           <p className="text-slate-400 text-lg max-w-2xl mx-auto">
-            Conjunto de habilidades enfocadas en desarrollo backend, ingeniería de datos 
-            y soluciones cloud para proyectos escalables.
+            Stack enfocado en backend Java, APIs y arquitectura cloud sobre AWS.
           </p>
         </motion.div>
 
@@ -118,11 +117,11 @@ export default function Skills() {
           className="mt-16 p-8 rounded-2xl bg-gradient-to-r from-blue-500/10 to-purple-500/10 border border-blue-500/20"
         >
           <h3 className="text-2xl font-bold text-white mb-4 text-center">
-            🎯 Backend Developer
+            🎯 Senior Backend / Cloud
           </h3>
           <div className="grid md:grid-cols-3 gap-6 text-center">
             <div>
-              <div className="text-4xl mb-2">4+</div>
+              <div className="text-4xl mb-2">5+</div>
               <div className="text-slate-400">Años de experiencia</div>
             </div>  
             <div>
@@ -131,7 +130,7 @@ export default function Skills() {
             </div>
             <div>
               <div className="text-4xl mb-2">🇬🇧</div>
-              <div className="text-slate-400">Inglés B2</div>
+              <div className="text-slate-400">Inglés C1 (EF SET)</div>
             </div>
           </div>
         </motion.div>

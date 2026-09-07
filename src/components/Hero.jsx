@@ -2,9 +2,9 @@ import { motion } from 'framer-motion'
 import { Github, Linkedin, Mail, ChevronDown, Server, Cloud, Code2 } from 'lucide-react'
 
 const highlights = [
-  { icon: Code2, text: 'Backend Developer' },
-  { icon: Cloud, text: 'Cloud (AWS/Azure)' },
-  { icon: Server, text: 'Microservicios' },
+  { icon: Code2, text: 'Java · Spring Boot' },
+  { icon: Cloud, text: 'AWS · Terraform' },
+  { icon: Server, text: 'Microservicios · Kafka' },
 ]
 
 export default function Hero() {
@@ -45,7 +45,7 @@ export default function Hero() {
               transition={{ delay: 0.4 }}
               className="text-2xl md:text-3xl text-slate-300 mb-6"
             >
-              Backend Developer
+              Senior Backend / Cloud Engineer
             </motion.h2>
 
             <motion.p
@@ -54,9 +54,9 @@ export default function Hero() {
               transition={{ delay: 0.6 }}
               className="text-slate-400 text-lg mb-8 max-w-lg"
             >
-              Ingeniero de Sistemas con experiencia en Python, Java, microservicios y cloud (AWS/Azure).
-              Apasionado por el desarrollo backend y la arquitectura de software.
-              Disponible para trabajo 100% remoto.
+              Más de 5 años construyendo servicios backend en Java y Spring Boot sobre AWS.
+              Diseño APIs REST y microservicios, optimizo bases de datos relacionales y
+              construyo pipelines orientados a eventos con Kafka, SQS y Lambda.
             </motion.p>
 
             {/* Highlights */}
@@ -105,7 +105,7 @@ export default function Hero() {
               {[
                 { icon: Github, href: 'https://github.com/AndresGB1' },
                 { icon: Linkedin, href: 'https://www.linkedin.com/in/andres-galvis-bolivar/' },
-                { icon: Mail, href: 'mailto:afgalvisb@gmail.com' },
+                { icon: Mail, href: 'mailto:a.galvisbolivar@gmail.com' },
               ].map((social, index) => (
                 <motion.a
                   key={index}
@@ -152,7 +152,7 @@ export default function Hero() {
                 animate={{ y: [0, -10, 0] }}
                 transition={{ duration: 3, repeat: Infinity }}
               >
-                🐍 Python
+                ☕ Java
               </motion.div>
               <motion.div
                 className="absolute top-1/2 -right-8 px-4 py-2 rounded-full bg-slate-800 border border-slate-700 text-sm"
