@@ -1,34 +1,12 @@
 import { motion } from 'framer-motion'
+import { useLang } from '../i18n'
 import { useInView } from 'framer-motion'
 import { useRef } from 'react'
 
-const skillCategories = [
-  {
-    title: 'Backend',
-    icon: '⚙️',
-    skills: ['Java', 'Spring Boot', 'Hibernate', 'APIs REST', 'GraphQL', 'Microservicios'],
-  },
-  {
-    title: 'Cloud & Infraestructura',
-    icon: '☁️',
-    skills: ['AWS (EC2, S3, Lambda, SQS, IAM)', 'Terraform', 'Docker', 'Kubernetes', 'CI/CD'],
-  },
-  {
-    title: 'Datos & Mensajería',
-    icon: '🗄️',
-    skills: ['MySQL', 'PostgreSQL', 'Kafka', 'Redis'],
-  },
-  {
-    title: 'Observabilidad & Otros',
-    icon: '📈',
-    skills: ['CloudWatch', 'Datadog', 'Python', 'React'],
-  },
-]
 
 const containerVariants = {
-  hidden: { opacity: 0 },
+  hidden: {},
   visible: {
-    opacity: 1,
     transition: {
       staggerChildren: 0.1,
     },
@@ -36,11 +14,13 @@ const containerVariants = {
 }
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0 },
+  hidden: { y: 20 },
+  visible: { y: 0 },
 }
 
 export default function Skills() {
+  const { t } = useLang()
+  const skillCategories = t.skills.categories
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: '-100px' })
 
@@ -54,16 +34,16 @@ export default function Skills() {
 
       <div className="section-container relative z-10" ref={ref}>
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          initial={{ y: 20 }}
+          animate={isInView ? { y: 0 } : {}}
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
           <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            <span className="gradient-text">Habilidades Técnicas</span>
+            <span className="gradient-text">{t.skills.heading}</span>
           </h2>
           <p className="text-slate-400 text-lg max-w-2xl mx-auto">
-            Stack enfocado en backend Java, APIs y arquitectura cloud sobre AWS.
+            {t.skills.sub}
           </p>
         </motion.div>
 
@@ -101,26 +81,26 @@ export default function Skills() {
 
         {/* Highlight Stats */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          initial={{ y: 20 }}
+          animate={isInView ? { y: 0 } : {}}
           transition={{ duration: 0.6, delay: 0.6 }}
           className="mt-16 p-8 rounded-2xl bg-gradient-to-r from-blue-500/10 to-purple-500/10 border border-blue-500/20"
         >
           <h3 className="text-2xl font-bold text-white mb-4 text-center">
-            🎯 Senior Backend / Cloud
+            {t.skills.statRole}
           </h3>
           <div className="grid md:grid-cols-3 gap-6 text-center">
             <div>
               <div className="text-4xl mb-2">5+</div>
-              <div className="text-slate-400">Años de experiencia</div>
+              <div className="text-slate-400">{t.skills.statYears}</div>
             </div>  
             <div>
               <div className="text-4xl mb-2">🌍</div>
-              <div className="text-slate-400">100% Remoto</div>
+              <div className="text-slate-400">{t.skills.statRemote}</div>
             </div>
             <div>
               <div className="text-4xl mb-2">🇬🇧</div>
-              <div className="text-slate-400">Inglés C1 (EF SET)</div>
+              <div className="text-slate-400">{t.skills.statEnglish}</div>
             </div>
           </div>
         </motion.div>

@@ -1,41 +1,17 @@
 import { motion } from 'framer-motion'
+import { useLang } from '../i18n'
 import { useInView } from 'framer-motion'
 import { useRef } from 'react'
 import { ExternalLink, Github, Cloud, Server, Globe } from 'lucide-react'
 
-const projects = [
-  {
-    title: 'Infraestructura AWS con Terraform',
-    description: 'Infraestructura cloud en AWS gestionada como código. Aprovisionamiento automatizado de EC2, S3 y Lambda, con políticas IAM versionadas.',
-    image: '☁️',
-    technologies: ['AWS', 'Terraform', 'EC2', 'S3', 'Lambda', 'IAM'],
-    category: 'Cloud',
-    icon: Cloud,
-    highlights: [
-      'Infraestructura como código, reproducible entre entornos',
-      'Funciones serverless con Lambda',
-      'Menor tiempo de aprovisionamiento y menor costo',
-    ],
-  },
-  {
-    title: 'Microservicios con Spring Boot',
-    description: 'Arquitectura de microservicios en Java y Spring Boot. APIs REST documentadas, contenerizadas y desplegadas con pipelines automatizados.',
-    image: '⚙️',
-    technologies: ['Java', 'Spring Boot', 'Docker', 'REST API', 'MySQL'],
-    category: 'Backend',
-    icon: Server,
-    highlights: [
-      'Diseño y separación de servicios',
-      'Contenerización con Docker',
-      'CI/CD con GitHub Actions',
-    ],
-  },
+const projectMeta = [
+  { image: '☁️', icon: Cloud, technologies: ['AWS', 'Terraform', 'EC2', 'S3', 'Lambda', 'IAM'] },
+  { image: '⚙️', icon: Server, technologies: ['Java', 'Spring Boot', 'Docker', 'REST API', 'MySQL'] },
 ]
 
 const containerVariants = {
-  hidden: { opacity: 0 },
+  hidden: {},
   visible: {
-    opacity: 1,
     transition: {
       staggerChildren: 0.2,
     },
@@ -43,11 +19,13 @@ const containerVariants = {
 }
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0 },
+  hidden: { y: 30 },
+  visible: { y: 0 },
 }
 
 export default function Projects() {
+  const { t } = useLang()
+  const projects = t.projects.items.map((p, i) => ({ ...p, ...projectMeta[i] }))
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: '-100px' })
 
@@ -61,16 +39,16 @@ export default function Projects() {
 
       <div className="section-container relative z-10" ref={ref}>
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          initial={{ y: 20 }}
+          animate={isInView ? { y: 0 } : {}}
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
           <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            <span className="gradient-text">Proyectos Destacados</span>
+            <span className="gradient-text">{t.projects.heading}</span>
           </h2>
           <p className="text-slate-400 text-lg max-w-2xl mx-auto">
-            Una selección de proyectos en backend, infraestructura cloud y APIs.
+            {t.projects.sub}
           </p>
         </motion.div>
 
@@ -143,7 +121,7 @@ export default function Projects() {
                           whileHover={{ x: 4 }}
                         >
                           <ExternalLink size={16} />
-                          Demo
+                          {t.projects.demo}
                         </motion.a>
                       )}
                       {project.links.github && (
@@ -155,7 +133,7 @@ export default function Projects() {
                           whileHover={{ x: 4 }}
                         >
                           <Github size={16} />
-                          Código
+                          {t.projects.code}
                         </motion.a>
                       )}
                     </div>
@@ -168,8 +146,8 @@ export default function Projects() {
 
         {/* GitHub CTA */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          initial={{ y: 20 }}
+          animate={isInView ? { y: 0 } : {}}
           transition={{ duration: 0.6, delay: 0.8 }}
           className="text-center mt-12"
         >
@@ -180,7 +158,7 @@ export default function Projects() {
             className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-slate-600 text-slate-300 hover:border-blue-400 hover:text-white transition-all duration-300"
           >
             <Github size={20} />
-            Ver más proyectos en GitHub
+            {t.projects.more}
           </a>
         </motion.div>
       </div>

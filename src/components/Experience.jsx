@@ -1,90 +1,15 @@
 import { motion } from 'framer-motion'
+import { useLang } from '../i18n'
 import { useInView } from 'framer-motion'
 import { useRef } from 'react'
 import { Briefcase, Calendar, MapPin, GraduationCap, Award } from 'lucide-react'
 
-const experiences = [
-  {
-    title: 'Software Engineer',
-    company: 'AgileEngine — cliente: Mark43',
-    location: 'Remoto',
-    period: 'Jun 2026 - Presente',
-    description: [
-      'Servicios backend en Java para Mark43, plataforma SaaS de seguridad pública usada por agencias de policía a gran escala',
-      'Endurecimiento de seguridad en los flujos de autenticación y control de acceso',
-      'Interfaces React/Redux sobre las APIs de la plataforma',
-      'Operación de cargas de trabajo sobre AWS y Kubernetes',
-    ],
-    technologies: ['Java', 'Spring Boot', 'AWS', 'Kubernetes', 'React', 'Redux'],
-    current: true,
-  },
-  {
-    title: 'Software Engineer',
-    company: 'Digital Profit — cliente: Seguros Bolívar',
-    location: 'Bogotá, Colombia',
-    period: 'Feb 2026 - Jul 2026',
-    description: [
-      'Ingeniero full-stack en El Libertador, una de las plataformas core de pólizas de la aseguradora',
-      'Servicios sobre AWS con Lambda, SQS y S3 para mover carga pesada a pipelines asíncronos',
-      'Infraestructura cloud aprovisionada de forma declarativa con Terraform',
-      'Observabilidad de los servicios con AWS CloudWatch',
-    ],
-    technologies: ['Java', 'AWS Lambda', 'SQS', 'S3', 'Terraform', 'CloudWatch'],
-    current: false,
-  },
-  {
-    title: 'FullStack / Backend Engineer',
-    company: 'Bioagrícola del Llano',
-    location: 'Remoto',
-    period: 'Ene 2023 - Feb 2026',
-    description: [
-      'Microservicios backend en Java Spring Boot con la lógica de negocio core',
-      'APIs REST construidas y optimizadas; menores tiempos de respuesta vía modelo de datos y queries',
-      'GraphQL integrado en servicios internos para reducir el overfetching',
-      'Mayor estabilidad de despliegues con versionado estandarizado y pruebas automatizadas',
-    ],
-    technologies: ['Java', 'Spring Boot', 'GraphQL', 'React', 'PostgreSQL', 'MySQL'],
-    current: false,
-  },
-  {
-    title: 'DevOps / Cloud Engineer',
-    company: 'JalaSoft',
-    location: 'Remoto',
-    period: 'Sep 2022 - Feb 2023',
-    description: [
-      'Pipelines CI/CD con GitHub Actions para aplicaciones React, Python y Spring Boot',
-      'Infraestructura AWS: EC2, S3, Lambda, Security Groups e IAM',
-      'Módulos Terraform para automatizar el aprovisionamiento',
-      'Menores tiempos de despliegue y menor costo de infraestructura',
-    ],
-    technologies: ['AWS', 'Terraform', 'Docker', 'Kubernetes', 'CI/CD', 'Python'],
-    current: false,
-  },
- 
-]
 
-const education = [
-  {
-    title: 'Ingeniería de Sistemas',
-    institution: 'Universidad El Bosque',
-    period: '2020 - 2024',
-    description: 'Ingeniero de Sistemas graduado',
-    type: 'education',
-  },
-  {
-    title: 'Alkemy Acceleration',
-    institution: 'Alkemy',
-    period: 'Feb 2022 - Sep 2022',
-    description: 'Programa de aceleración en desarrollo de software',
-    type: 'bootcamp',
-  },
-]
 
-const certifications = [
-  { name: 'EF SET English Certificate — 64/100 (C1 Advanced)', platform: 'EF SET', date: 'Mar 2022' },
-]
 
 export default function Experience() {
+  const { t } = useLang()
+  const { jobs: experiences, education, certifications } = t.experience
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: '-100px' })
 
@@ -97,16 +22,16 @@ export default function Experience() {
 
       <div className="section-container relative z-10" ref={ref}>
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          initial={{ y: 20 }}
+          animate={isInView ? { y: 0 } : {}}
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
           <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            <span className="gradient-text">Experiencia Laboral</span>
+            <span className="gradient-text">{t.experience.heading}</span>
           </h2>
           <p className="text-slate-400 text-lg max-w-2xl mx-auto">
-            Cinco años construyendo y operando servicios backend en producción.
+            {t.experience.sub}
           </p>
         </motion.div>
 
@@ -118,8 +43,8 @@ export default function Experience() {
           {experiences.map((exp, index) => (
             <motion.div
               key={index}
-              initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
-              animate={isInView ? { opacity: 1, x: 0 } : {}}
+              initial={{ x: index % 2 === 0 ? -50 : 50 }}
+              animate={isInView ? { x: 0 } : {}}
               transition={{ duration: 0.6, delay: index * 0.2 }}
               className={`relative mb-12 md:mb-16 ${
                 index % 2 === 0 ? 'md:pr-1/2 md:text-right' : 'md:pl-1/2 md:ml-auto'
@@ -143,7 +68,7 @@ export default function Experience() {
                     </div>
                     {exp.current && (
                       <span className="px-3 py-1 rounded-full bg-green-500/20 text-green-400 text-xs font-medium">
-                        Actual
+                        {t.experience.current}
                       </span>
                     )}
                   </div>
@@ -186,12 +111,12 @@ export default function Experience() {
             </motion.div>
           ))}
           <motion.p
-            initial={{ opacity: 0 }}
-            animate={isInView ? { opacity: 1 } : {}}
+            initial={false}
+            animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.9 }}
             className="ml-8 md:ml-0 md:text-center text-slate-500 text-sm italic pt-2"
           >
-            Antes: Backend Developer — SkillNet IT Experts (Ago – Oct 2022) · FullStack Developer — Roland Impresores (May 2021 – Jul 2022)
+            {t.experience.earlier}
           </motion.p>
         </div>
 
@@ -199,13 +124,13 @@ export default function Experience() {
         <div className="grid md:grid-cols-2 gap-8 mt-16">
           {/* Education */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            initial={{ y: 20 }}
+            animate={isInView ? { y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.6 }}
           >
             <h3 className="text-2xl font-bold text-white mb-6 flex items-center gap-2">
               <GraduationCap className="text-blue-400" />
-              Educación
+              {t.experience.educationHeading}
             </h3>
             <div className="space-y-4">
               {education.map((edu, index) => (
@@ -224,13 +149,13 @@ export default function Experience() {
 
           {/* Certifications */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            initial={{ y: 20 }}
+            animate={isInView ? { y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.8 }}
           >
             <h3 className="text-2xl font-bold text-white mb-6 flex items-center gap-2">
               <Award className="text-purple-400" />
-              Certificaciones
+              {t.experience.certificationsHeading}
             </h3>
             <div className="space-y-3">
               {certifications.map((cert, index) => (

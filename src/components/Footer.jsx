@@ -1,21 +1,23 @@
 import { motion } from 'framer-motion'
+import { useLang } from '../i18n'
 import { Github, Linkedin, Mail, Heart } from 'lucide-react'
 
 const socialLinks = [
   { icon: Github, href: 'https://github.com/AndresGB1', label: 'GitHub' },
-  { icon: Linkedin, href: 'https://www.linkedin.com/in/andresgalvisbolivar/', label: 'LinkedIn' },
+  { icon: Linkedin, href: 'https://www.linkedin.com/in/andres-galvis-bolivar/', label: 'LinkedIn' },
   { icon: Mail, href: 'mailto:a.galvisbolivar@gmail.com', label: 'Email' },
 ]
 
-const navLinks = [
-  { name: 'Inicio', href: '#home' },
-  { name: 'Habilidades', href: '#skills' },
-  { name: 'Experiencia', href: '#experience' },
-  { name: 'Proyectos', href: '#projects' },
-  { name: 'Contacto', href: '#contact' },
-]
 
 export default function Footer() {
+  const { t } = useLang()
+  const navLinks = [
+    { name: t.nav.home, href: '#home' },
+    { name: t.nav.skills, href: '#skills' },
+    { name: t.nav.experience, href: '#experience' },
+    { name: t.nav.projects, href: '#projects' },
+    { name: t.nav.contact, href: '#contact' },
+  ]
   return (
     <footer className="py-12 border-t border-slate-800">
       <div className="max-w-6xl mx-auto px-6">
@@ -26,14 +28,13 @@ export default function Footer() {
               AG
             </a>
             <p className="text-slate-400 mt-4 text-sm">
-              Backend Developer apasionado por crear soluciones 
-              escalables y eficientes.
+              {t.hero.role}
             </p>
           </div>
 
           {/* Quick Links */}
           <div>
-            <h4 className="text-white font-semibold mb-4">Enlaces rápidos</h4>
+            <h4 className="text-white font-semibold mb-4">{t.nav.home === 'Home' ? 'Quick links' : 'Enlaces rápidos'}</h4>
             <ul className="space-y-2">
               {navLinks.map((link) => (
                 <li key={link.name}>
@@ -50,7 +51,7 @@ export default function Footer() {
 
           {/* Social */}
           <div>
-            <h4 className="text-white font-semibold mb-4">Conecta conmigo</h4>
+            <h4 className="text-white font-semibold mb-4">{t.nav.home === 'Home' ? 'Connect' : 'Conecta conmigo'}</h4>
             <div className="flex gap-4">
               {socialLinks.map((social, index) => (
                 <motion.a
@@ -73,12 +74,12 @@ export default function Footer() {
         {/* Bottom */}
         <div className="pt-8 border-t border-slate-800 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-slate-500 text-sm flex items-center gap-1">
-            © {new Date().getFullYear()} Andrés Felipe Galvis Bolívar. Hecho con 
+            © {new Date().getFullYear()} Andrés Felipe Galvis Bolívar.
             <Heart size={14} className="text-red-500" fill="currentColor" />
-            usando React & Tailwind
+            {t.footer.built}
           </p>
           <p className="text-slate-500 text-sm">
-            Disponible para trabajo remoto 🌍
+            {t.contact.available} 🌍
           </p>
         </div>
       </div>

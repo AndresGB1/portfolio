@@ -1,16 +1,18 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Menu, X } from 'lucide-react'
+import { Menu, X, Languages } from 'lucide-react'
 
-const navLinks = [
-  { name: 'Inicio', href: '#home' },
-  { name: 'Habilidades', href: '#skills' },
-  { name: 'Experiencia', href: '#experience' },
-  { name: 'Proyectos', href: '#projects' },
-  { name: 'Contacto', href: '#contact' },
-]
+import { useLang } from '../i18n'
 
 export default function Navbar() {
+  const { t, lang, toggle } = useLang()
+  const navLinks = [
+    { name: t.nav.home, href: '#home' },
+    { name: t.nav.skills, href: '#skills' },
+    { name: t.nav.experience, href: '#experience' },
+    { name: t.nav.projects, href: '#projects' },
+    { name: t.nav.contact, href: '#contact' },
+  ]
   const [isScrolled, setIsScrolled] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
@@ -53,14 +55,23 @@ export default function Navbar() {
                 <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-400 to-purple-400 transition-all duration-300 group-hover:w-full" />
               </motion.a>
             ))}
+            <button
+              onClick={toggle}
+              aria-label={lang === 'es' ? 'Switch to English' : 'Cambiar a español'}
+              className="flex items-center gap-1.5 text-sm text-slate-400 hover:text-white transition-colors"
+            >
+              <Languages size={16} />
+              {lang === 'es' ? 'EN' : 'ES'}
+            </button>
             <motion.a
-              href="/portfolio/Andres-Galvis-CV.pdf"
+              href={`/portfolio/${t.cvFile}`}
               target="_blank"
+              rel="noopener noreferrer"
               className="btn-primary text-sm"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
-              Descargar CV
+              {t.nav.cv}
             </motion.a>
           </div>
 
@@ -93,12 +104,20 @@ export default function Navbar() {
                     {link.name}
                   </a>
                 ))}
+                <button
+                  onClick={toggle}
+                  className="flex items-center gap-1.5 text-slate-400 hover:text-white transition-colors"
+                >
+                  <Languages size={16} />
+                  {lang === 'es' ? 'English' : 'Español'}
+                </button>
                 <a
-                  href="/portfolio/Andres-Galvis-CV.pdf"
+                  href={`/portfolio/${t.cvFile}`}
                   target="_blank"
+                  rel="noopener noreferrer"
                   className="btn-primary text-sm text-center"
                 >
-                  Descargar CV
+                  {t.nav.cv}
                 </a>
               </div>
             </motion.div>

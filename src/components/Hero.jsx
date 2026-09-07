@@ -1,13 +1,12 @@
 import { motion } from 'framer-motion'
 import { Github, Linkedin, Mail, ChevronDown, Server, Cloud, Code2 } from 'lucide-react'
+import { useLang } from '../i18n'
 
-const highlights = [
-  { icon: Code2, text: 'Java · Spring Boot' },
-  { icon: Cloud, text: 'AWS · Terraform' },
-  { icon: Server, text: 'Microservicios · Kafka' },
-]
 
 export default function Hero() {
+  const { t } = useLang()
+  const icons = [Code2, Cloud, Server]
+  const highlights = t.hero.chips.map((text, i) => ({ icon: icons[i], text }))
   return (
     <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden">
       {/* Background decoration */}
@@ -30,7 +29,7 @@ export default function Hero() {
               transition={{ delay: 0.05, duration: 0.35 }}
               className="text-blue-400 font-medium mb-4"
             >
-              ¡Hola! 👋 Soy
+              {t.hero.greeting}
             </motion.p>
             
             <h1 className="text-5xl md:text-7xl font-bold mb-6">
@@ -45,7 +44,7 @@ export default function Hero() {
               transition={{ delay: 0.1, duration: 0.35 }}
               className="text-2xl md:text-3xl text-slate-300 mb-6"
             >
-              Senior Backend / Cloud Engineer
+              {t.hero.role}
             </motion.h2>
 
             <motion.p
@@ -85,13 +84,13 @@ export default function Hero() {
               className="flex flex-wrap gap-4"
             >
               <a href="#contact" className="btn-primary">
-                Contáctame
+                {t.hero.ctaContact}
               </a>
               <a
                 href="#projects"
                 className="px-6 py-3 rounded-lg border border-slate-600 text-slate-300 hover:border-blue-400 hover:text-white transition-all duration-300"
               >
-                Ver Proyectos
+                {t.hero.ctaProjects}
               </a>
             </motion.div>
 

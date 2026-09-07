@@ -1,36 +1,18 @@
 import { motion } from 'framer-motion'
+import { useLang } from '../i18n'
 import { useInView } from 'framer-motion'
 import { useRef, useState } from 'react'
 import { Mail, MapPin, Phone, Send, Linkedin, Github, CheckCircle } from 'lucide-react'
 
-const contactInfo = [
-  {
-    icon: Mail,
-    label: 'Email',
-    value: 'a.galvisbolivar@gmail.com',
-    href: 'mailto:a.galvisbolivar@gmail.com',
-  },
-  {
-    icon: MapPin,
-    label: 'Ubicación',
-    value: 'Bogotá, Colombia',
-    href: null,
-  },
-  {
-    icon: Linkedin,
-    label: 'LinkedIn',
-    value: '/in/andres-galvis-bolivar',
-    href: 'https://www.linkedin.com/in/andres-galvis-bolivar/',
-  },
-  {
-    icon: Github,
-    label: 'GitHub',
-    value: 'AndresGB1',
-    href: 'https://github.com/AndresGB1',
-  },
-]
 
 export default function Contact() {
+  const { t } = useLang()
+  const contactInfo = [
+    { icon: Mail, label: t.contact.labels.email, value: 'a.galvisbolivar@gmail.com', href: 'mailto:a.galvisbolivar@gmail.com' },
+    { icon: MapPin, label: t.contact.labels.location, value: t.contact.location, href: null },
+    { icon: Linkedin, label: t.contact.labels.linkedin, value: '/in/andres-galvis-bolivar', href: 'https://www.linkedin.com/in/andres-galvis-bolivar/' },
+    { icon: Github, label: t.contact.labels.github, value: 'AndresGB1', href: 'https://github.com/AndresGB1' },
+  ]
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: '-100px' })
   const [formData, setFormData] = useState({ name: '', email: '', message: '' })
@@ -59,40 +41,39 @@ export default function Contact() {
 
       <div className="section-container relative z-10" ref={ref}>
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          initial={{ y: 20 }}
+          animate={isInView ? { y: 0 } : {}}
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
           <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            <span className="gradient-text">Contacto</span>
+            <span className="gradient-text">{t.contact.heading}</span>
           </h2>
           <p className="text-slate-400 text-lg max-w-2xl mx-auto">
-            ¿Tienes un proyecto en mente o una oportunidad laboral? ¡Me encantaría escucharte!
+            {t.contact.sub}
           </p>
         </motion.div>
 
         <div className="grid lg:grid-cols-2 gap-12">
           {/* Contact Info */}
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
+            initial={{ x: -50 }}
+            animate={isInView ? { x: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
             <h3 className="text-2xl font-bold text-white mb-6">
-              Hablemos sobre tu proyecto
+              {t.contact.talkHeading}
             </h3>
             <p className="text-slate-400 mb-8">
-              Estoy abierto a oportunidades remotas como ingeniero backend o cloud: Java,
-              Spring Boot, AWS, microservicios y APIs REST.
+              {t.contact.talkBody}
             </p>
 
             <div className="space-y-4">
               {contactInfo.map((info, index) => (
                 <motion.div
                   key={index}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={isInView ? { opacity: 1, x: 0 } : {}}
+                  initial={{ x: -20 }}
+                  animate={isInView ? { x: 0 } : {}}
                   transition={{ duration: 0.4, delay: 0.3 + index * 0.1 }}
                   className="flex items-center gap-4"
                 >
@@ -120,28 +101,28 @@ export default function Contact() {
 
             {/* Availability badge */}
             <motion.div
-              initial={{ opacity: 0 }}
-              animate={isInView ? { opacity: 1 } : {}}
+              initial={false}
+              animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.8 }}
               className="mt-8 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-green-500/10 border border-green-500/30"
             >
               <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
               <span className="text-green-400 text-sm font-medium">
-                Disponible para trabajo remoto
+                {t.contact.available}
               </span>
             </motion.div>
           </motion.div>
 
           {/* Contact Form */}
           <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
+            initial={{ x: 50 }}
+            animate={isInView ? { x: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.4 }}
           >
             <form onSubmit={handleSubmit} className="space-y-6">
               <div>
                 <label htmlFor="name" className="block text-sm font-medium text-slate-300 mb-2">
-                  Nombre
+                  {t.contact.form.name}
                 </label>
                 <input
                   type="text"
@@ -171,7 +152,7 @@ export default function Contact() {
 
               <div>
                 <label htmlFor="message" className="block text-sm font-medium text-slate-300 mb-2">
-                  Mensaje
+                  {t.contact.form.message}
                 </label>
                 <textarea
                   id="message"
@@ -194,12 +175,12 @@ export default function Contact() {
                 {isSubmitted ? (
                   <>
                     <CheckCircle size={20} />
-                    ¡Mensaje enviado!
+                    {t.contact.form.sent}
                   </>
                 ) : (
                   <>
                     <Send size={20} />
-                    Enviar mensaje
+                    {t.contact.form.send}
                   </>
                 )}
               </motion.button>
