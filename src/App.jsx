@@ -10,8 +10,8 @@ export default function App() {
     <LangProvider>
       <Hero />
       <main className="sheet space-y-24 py-20 lg:space-y-36 lg:py-32">
-        <Projects />
         <Experience />
+        <Projects />
         <About />
       </main>
       <Footer />

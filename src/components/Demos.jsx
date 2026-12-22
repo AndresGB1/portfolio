@@ -16,7 +16,7 @@ export function KeyboardDemo() {
   const { t } = useLang()
   const d = t.demos.keyboard
   const [fixed, setFixed] = useState(false)
-  const num = 'text-[13vw] font-black leading-[0.95] tracking-[-0.03em] tabular-nums sm:text-[clamp(3.6rem,9vw,6.6rem)]'
+  const num = 'text-[13vw] font-bold leading-[0.95] tracking-[-0.05em] tabular-nums sm:text-[clamp(3.6rem,9vw,6.6rem)]'
   return (
     <Frame className="min-h-[430px] bg-navy text-white" fixed={fixed} onToggle={() => setFixed(!fixed)} label={fixed ? t.demos.undo : t.demos.apply}>
       <dl className="grid grid-cols-[auto_auto_auto] justify-start items-end gap-x-3 sm:gap-x-6">
@@ -43,7 +43,7 @@ export function SwitcherDemo() {
   const [fixed, setFixed] = useState(false)
   const windows = ['real', 'ghost', 'real', 'ghost', 'ghost', 'real', 'ghost']
   return (
-    <Frame className="h-full min-h-[380px] bg-stone text-[#191b1f]" fixed={fixed} onToggle={() => setFixed(!fixed)} label={fixed ? t.demos.undo : t.demos.apply}>
+    <Frame className="min-h-[380px] bg-stone lg:h-full text-[#191b1f]" fixed={fixed} onToggle={() => setFixed(!fixed)} label={fixed ? t.demos.undo : t.demos.apply}>
       <div className="my-auto flex h-32 items-stretch justify-center rounded-2xl bg-[#191b1f] p-3 sm:h-36" role="img" aria-label={fixed ? t.demos.switcher.clean : t.demos.switcher.ghosts}>
         {windows.map((kind, i) => (
           <span
@@ -76,15 +76,15 @@ export function MapDemo() {
   }
   const next = () => { const i = (turn + 1) % PLACES.length; setTurn(i); setAt(PLACES[i]) }
   return (
-    <div className="flex h-full min-h-[380px] flex-col justify-between gap-6 bg-grass p-6 text-[#191b1f] sm:p-9">
+    <div className="flex min-h-[380px] lg:h-full flex-col justify-between gap-6 bg-grass p-6 text-[#191b1f] sm:p-9">
       <svg viewBox="0 0 430 290" className="h-auto w-full cursor-crosshair" onClick={move} role="img" aria-label={t.demos.map.alt}>
         {near.map(({ s }) => <line key={s} x1={at[0]} y1={at[1]} x2={s[0]} y2={s[1]} stroke="#14305f" strokeWidth="2.5" />)}
         {SPOTS.map((s) => {
           const rank = near.findIndex((n) => n.s === s)
           return (
             <g key={s}>
-              <circle cx={s[0]} cy={s[1]} r={rank >= 0 ? 13 : 6} fill={rank >= 0 ? '#14305f' : '#fff'} />
-              {rank >= 0 && <text x={s[0]} y={s[1] + 5.5} textAnchor="middle" fontSize="16" fontWeight="800" fill="#fff">{rank + 1}</text>}
+              <circle cx={s[0]} cy={s[1]} r={rank >= 0 ? 13 : 6} fill={rank >= 0 ? '#14305f' : 'none'} stroke="#14305f" strokeWidth="2.5" />
+              {rank >= 0 && <text x={s[0]} y={s[1] + 5.5} textAnchor="middle" fontSize="16" fontWeight="700" fill="#fff">{rank + 1}</text>}
             </g>
           )
         })}

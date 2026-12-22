@@ -5,7 +5,7 @@
    el modo claro u oscuro del sistema. */
 :root {
   color-scheme: light dark;
-  --shirt: #234f95;
+  --shirt: #1f4a8e;
   --navy: #14305f;
   --stone: #e6cda3;
   --grass: #a9cc62;
@@ -26,7 +26,7 @@
 }
 
 @theme inline {
-  --font-sans: "Alegreya Sans", "Gill Sans", "Segoe UI", sans-serif;
+  --font-sans: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
   --color-shirt: var(--shirt);
   --color-navy: var(--navy);
   --color-stone: var(--stone);
@@ -38,7 +38,7 @@
 }
 
 @layer base {
-  html { font-size: 118.75%; }
+  html { font-size: 112.5%; }
   body { background: var(--paper); color: var(--ink); font-family: var(--font-sans); font-variant-numeric: lining-nums; line-height: 1.5; }
   h1, h2, h3 { text-wrap: balance; }
   p { text-wrap: pretty; }
@@ -52,40 +52,33 @@
 @layer components {
   /* --u: 1% del ancho, con tope, para que la portada crezca toda junta */
   .sheet { --u: min(1vw, 14.4px); @apply mx-auto w-full max-w-[1440px] px-5 sm:px-10; }
-  .title { @apply text-[clamp(2.3rem,4.6vw,3.4rem)] font-black leading-[1] tracking-[-0.02em]; }
+  .title { @apply text-[clamp(2.3rem,4.6vw,3.4rem)] font-bold leading-[1.02] tracking-[-0.035em]; }
   .fix {
     @apply inline-flex items-center rounded-full border-2 px-5 py-2 font-bold transition-colors;
     border-color: currentColor;
   }
 }
 
-/* La tela. Dos juegos de franjas (urdimbre y trama) con la misma secuencia de
-   hilos; la trama se deja ver a través de una sarga diagonal, como en la tela real. */
+/* La tela de la camisa, en voz baja: dos juegos de franjas del mismo azul.
+   Donde se cruzan se oscurecen, y eso arma el cuadro. */
 .cloth { position: relative; isolation: isolate; overflow: hidden; background: var(--shirt); color: #fff; }
 .cloth a { color: #fff; }
 .cloth :focus-visible { outline-color: #fff; }
 .cloth::before, .cloth::after {
-  --sett:
-    #14305f 0 72px, #234f95 72px 96px, #6f95d3 96px 99px, #234f95 99px 124px,
-    #3667b5 124px 172px, #234f95 172px 197px, #6f95d3 197px 200px, #234f95 200px 224px,
-    #14305f 224px 296px;
+  --band: rgb(9 28 66 / 0.17) 0 112px, transparent 112px 224px;
   content: ""; position: absolute; inset: 0; z-index: -1;
 }
-.cloth::before { background: repeating-linear-gradient(90deg, var(--sett)); }
-.cloth::after {
-  background: repeating-linear-gradient(0deg, var(--sett));
-  -webkit-mask: repeating-linear-gradient(45deg, #000 0 2px, transparent 2px 4px);
-  mask: repeating-linear-gradient(45deg, #000 0 2px, transparent 2px 4px);
-}
+.cloth::before { background: repeating-linear-gradient(90deg, var(--band)); }
+.cloth::after { background: repeating-linear-gradient(0deg, var(--band)); }
 
 /* Portada */
-.name { font-size: 27.5vw; line-height: 0.8; letter-spacing: -0.035em; font-weight: 900; }
+.name { font-size: 25vw; line-height: 0.88; letter-spacing: -0.055em; font-weight: 700; }
 .cutout { display: block; position: relative; width: calc(100% + 2.5rem); max-width: none; margin: -3vw -1.25rem 0; }
 @media (min-width: 640px) { .cutout { width: calc(100% + 5rem); margin-inline: -2.5rem; } }
 @media (min-width: 1024px) {
-  .cover { min-height: calc(64px + 58.2 * var(--u)); }
-  .name { font-size: calc(15.6 * var(--u)); line-height: 0.86; white-space: nowrap; }
-  .cutout { position: absolute; right: 0; bottom: 0; width: calc(47 * var(--u)); margin: 0; }
+  .cover { min-height: calc(64px + 57.6 * var(--u)); }
+  .name { font-size: calc(14.2 * var(--u)); line-height: 0.95; white-space: nowrap; }
+  .cutout { position: absolute; right: min(0px, (1440px - 100vw) / 2); bottom: 0; width: calc(47 * var(--u)); margin: 0; }
 }
 
 /* Al cargar, la tela se teje: primero los hilos verticales, luego los horizontales */

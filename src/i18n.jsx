@@ -7,10 +7,10 @@ import { createContext, useContext, useEffect, useState } from 'react'
 
 const es = {
   cvFile: 'Andres-Galvis-CV-ES.pdf',
+  nav: { label: 'Secciones', work: 'Experiencia', projects: 'Proyectos', contact: 'Contacto' },
   hero: {
-    role: 'Senior Backend / Cloud Engineer, Bogotá',
-    statement: 'Construyo servicios backend en Java y los mantengo andando en AWS.',
-    now: 'Llevo más de cinco años en esto. Hoy trabajo desde AgileEngine en Mark43, una plataforma que usan agencias de policía, y lidero la seguridad del inicio de sesión y el control de acceso.',
+    statement: 'Ingeniero backend y cloud senior, en Bogotá.',
+    now: 'Llevo más de cinco años construyendo servicios en Java y Spring Boot sobre AWS. Hoy trabajo en AgileEngine para Mark43, una plataforma que usan agencias de policía, y lidero la seguridad del inicio de sesión y el control de acceso.',
     cv: 'Hoja de vida (PDF)',
     photoAlt: 'Andrés, de camisa a cuadros azul, sentado en un muro de piedra frente a un edificio antiguo con cúpula',
   },
@@ -85,10 +85,10 @@ const es = {
 
 const en = {
   cvFile: 'Andres-Galvis-CV-EN.pdf',
+  nav: { label: 'Sections', work: 'Experience', projects: 'Projects', contact: 'Contact' },
   hero: {
-    role: 'Senior Backend / Cloud Engineer, Bogotá',
-    statement: 'I build backend services in Java and keep them running on AWS.',
-    now: 'I’ve been at it for more than five years. Right now I’m at AgileEngine working on Mark43, a platform used by law-enforcement agencies, where I lead security for login and access control.',
+    statement: 'Senior backend and cloud engineer, based in Bogotá.',
+    now: 'I’ve spent more than five years building Java and Spring Boot services on AWS. Today I’m at AgileEngine working on Mark43, a platform used by law-enforcement agencies, where I lead security for login and access control.',
     cv: 'Résumé (PDF)',
     photoAlt: 'Andrés in a blue plaid shirt, sitting on a stone wall in front of an old domed building',
   },

@@ -11,7 +11,7 @@ export default function About() {
           {tools.groups.map(([name, list]) => (
             <div key={name} className="grid gap-x-6 border-t border-rule py-3 sm:grid-cols-[8.5rem_1fr]">
               <dt className="text-mut">{name}</dt>
-              <dd className="font-bold">{list}</dd>
+              <dd className="font-medium">{list}</dd>
             </div>
           ))}
         </dl>
@@ -22,7 +22,7 @@ export default function About() {
           {studies.items.map(([when, what, where]) => (
             <li key={what} className="grid gap-x-6 border-t border-rule py-3 sm:grid-cols-[8.5rem_1fr]">
               <span className="text-mut">{when}</span>
-              <span><span className="font-bold">{what}</span>, {where}</span>
+              <span><span className="font-medium">{what}</span>, {where}</span>
             </li>
           ))}
         </ul>
