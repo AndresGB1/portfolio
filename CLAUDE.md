@@ -31,7 +31,7 @@ Siempre es de noche. Al llegar a cada parada se prende una luz cálida sobre ese
 - Los dos primeros diseños de Claude (azul oscuro con ámbar, y foto recortada sobre tela a cuadros) no le gustaron: no volver a ellos.
 - **Siempre oscura.** La primera versión amanecía al bajar (commit `5f9d688`). Al usuario le gustó más la ciudad de noche y aprobó dejarla así de principio a fin.
 - Va sin foto: la de GitHub mide 460 px y se vería pegada. Por eso el muñequito. No usar la de LinkedIn, que no le gusta.
-- El gato siamés lo pidió el usuario.
+- El gato siamés es el del usuario, hecho según sus fotos: robusto, máscara casi negra, lomo oscuro, pecho claro, ojos azul hielo y collar rojo con puntas. Las fotos no van en el repo.
 - Letra Overpass, la familia de las señales de tránsito. La Alegreya Sans no le gustó.
 - La frase de la portada la aprobó tal cual. "I build… and keep them running" no le gustó.
 - Los datos de la experiencia salen de las hojas de vida; no inventar cifras. Los números de la ciudad son del dibujo.
