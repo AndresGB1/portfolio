@@ -1,6 +1,5 @@
 @import '@fontsource-variable/overpass';
-:root { color-scheme: light; --ink: #14241c; --soft: #2a3f33; --ground: #a5cd6d; --card: #fffdf5; --line: rgb(20 36 28 / .28); --taxi: #ffc400; }
-:root.night { color-scheme: dark; --ink: #fdf6e3; --soft: #d5dcd9; --ground: #2f4e44; --card: #112a31; --line: rgb(253 246 227 / .3); }
+:root { color-scheme: dark; --ink: #fdf6e3; --ground: #304946; --card: #112a31; --line: rgb(253 246 227 / .3); --taxi: #ffc400; }
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-behavior: smooth; background: var(--ground); }
 body { margin: 0; color: var(--ink); font: 500 17px/1.5 'Overpass Variable', 'Segoe UI', system-ui, sans-serif; overflow-x: clip; transition: color .35s; }

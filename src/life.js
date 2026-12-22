@@ -180,7 +180,7 @@ export function buildLife(scene, mat, archive) {
   part(armR, k => limb(k, [0, 0, 0], [.13, -.08, .03], .052, SHIRT, 7)); part(fore, k => { limb(k, [0, 0, 0], [.03, .19, .03], .045, SHIRT, 7); oval(k, .036, .262, .036, .04, .05, .024, SKIN); for (let i = 0; i < 4; i++) limb(k, [.012 + i * .017, .29, .036], [.004 + i * .023, .335 - Math.abs(i - 1.5) * .008, .036], .0095, SKIN); limb(k, [.004, .255, .04], [-.022, .285, .044], .0105, SKIN); });
 
   // el farol que lo alumbra de noche
-  const warm = new THREE.PointLight('#ffb765', 0, 7, 1.6); warm.position.set(49.7, 1.75, 38); scene.add(warm);
+  const warm = new THREE.PointLight('#ffad62', 0, 7, 1.6); warm.position.set(49.7, 1.75, 38); scene.add(warm);
 
   // ---- charcos de luz para la noche
   const glowMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { ...uni, tint: { value: new THREE.Color('#ffb45e') } },

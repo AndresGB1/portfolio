@@ -14,20 +14,21 @@ El backend no se ve, así que se muestra como una ciudad de ladrillo bogotano. C
 - Obra (JalaSoft): cada despliegue pone un piso con la grúa.
 - Taller: los cuatro proyectos públicos. Luego la plaza (herramientas y estudios).
 - Contacto: Andrés como muñequito, con su camisa a cuadros y el computador, sentado en el muro de la plaza (como en su foto de GitHub).
-Al bajar pasa un día: abre con toda la ciudad de noche, amanece en la portería y vuelve a anochecer.
+Siempre es de noche. Al llegar a cada parada se prende una luz cálida sobre ese edificio y lo demás queda en penumbra.
 
 ## Dónde está cada cosa
 - `index.html`: los textos, en español e inglés juntos (`lang="es"` / `lang="en"`). Un cambio va en los dos.
 - `src/site.css`: tarjetas, menú y celular (menos de 900 px: tarjeta abajo).
 - `src/city.js`: lo quieto (calles, cerros, edificios, lotes) y el material que dibuja ladrillo, teja y ventanas.
 - `src/life.js`: lo que se mueve (tráfico, paquetes, cajones, grúa, objetos del taller y el muñequito).
-- `src/main.js`: cámara, hora del día y botones. Los encuadres están en `CAM` (ancho) y `SLIM` (celular). En la consola, `city.go(3)` salta a una parada.
+- `src/main.js`: cámara, luces y botones. Los encuadres están en `CAM` (ancho) y `SLIM` (celular); la luz de cada parada, en `SPOT`, y la luna, en `SKY`. En la consola, `city.go(3)` salta a una parada.
 - `public/ciudad.jpg`: la imagen que sale al compartir el enlace (1200 x 630). `public/Andres-Galvis-CV-*.pdf`: las hojas de vida. El perfil de GitHub enlaza esos PDF: no cambiarles el nombre.
 
 ## Decisiones (22 dic 2026)
 - **Diseño vigente: la ciudad.** El usuario la pidió "de cero, sin contexto", le gustó y pidió publicarla en lugar de la anterior.
 - Para volver a la anterior (la ilustración de Bogotá, hecha con GPT) está completa en el commit `2d5ae9a`.
 - Los dos primeros diseños de Claude (azul oscuro con ámbar, y foto recortada sobre tela a cuadros) no le gustaron: no volver a ellos.
+- **Siempre oscura.** La primera versión amanecía al bajar (commit `5f9d688`). Al usuario le gustó más la ciudad de noche y aprobó dejarla así de principio a fin.
 - Va sin foto: la de GitHub mide 460 px y se vería pegada. Por eso el muñequito. No usar la de LinkedIn, que no le gusta.
 - Letra Overpass, la familia de las señales de tránsito. La Alegreya Sans no le gustó.
 - La frase de la portada la aprobó tal cual. "I build… and keep them running" no le gustó.

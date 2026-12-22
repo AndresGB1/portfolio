@@ -1,4 +1,4 @@
-// Une todo: la cámara baja por la calle con el scroll, el día avanza y los botones mueven la ciudad.
+// Une todo: la cámara baja por la calle con el scroll, se prende la luz de cada parada y los botones mueven la ciudad.
 import * as THREE from 'three';
 import { buildCity, cityMaterial, uni } from './city.js';
 import { buildLife } from './life.js';
@@ -20,29 +20,22 @@ const where = () => { const y = scrollY; let i = 0; while (i < centers.length - 
 // los enlaces llevan justo al punto donde la ciudad queda encuadrada
 document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const i = secs.findIndex(s => '#' + s.id === a.getAttribute('href')); if (i < 0) return; e.preventDefault(); measure(); scrollTo({ top: centers[i], behavior: calm ? 'instant' : 'smooth' }); history.replaceState(null, '', a.getAttribute('href')); }));
 
-// --- hora del día en cada parada: sol, cielo y noche
-const DAY = [
-  { d: [-.5, 1.1, .8], s: '#a3b8ff', i: .7, h: '#3c63d6', g: '#1d4152', a: 1.12, n: 1 },
-  { d: [-.6, .95, 1], s: '#ffeccb', i: 2.75, h: '#e2f1ff', g: '#a9b98a', a: 1.55, n: 0 },
-  { d: [-.3, 1.2, .9], s: '#fff6e2', i: 2.75, h: '#e6f2ff', g: '#b2bf94', a: 1.55, n: 0 },
-  { d: [.35, 1.15, .9], s: '#fff3da', i: 2.75, h: '#e6f0ff', g: '#b2bf94', a: 1.5, n: 0 },
-  { d: [.8, .85, .8], s: '#ffdda6', i: 2.9, h: '#e6e6f5', g: '#b0aa84', a: 1.4, n: 0 },
-  { d: [1.15, .72, .7], s: '#ffc27c', i: 3.1, h: '#e6dff5', g: '#b09a80', a: 1.45, n: .12 },
-  { d: [1.1, .6, .7], s: '#ff9f8c', i: .62, h: '#6b86e8', g: '#2f5068', a: 1.2, n: .85 },
-  { d: [-.5, 1.1, .8], s: '#a3b8ff', i: .7, h: '#3c63d6', g: '#1d4152', a: 1.12, n: 1 },
-].map(k => ({ ...k, d: new THREE.Vector3(...k.d).normalize(), s: new THREE.Color(k.s), h: new THREE.Color(k.h), g: new THREE.Color(k.g) }));
+// --- siempre es de noche: de dónde viene la luna en cada parada, cuánto alumbra y cuánta luz queda en la sombra
+const SKY = [[-.5, 1.1, .8, .7, 1.12], [-.5, 1.1, .8, 1.05, 1.3], [-.4, 1.1, .8, 1.05, 1.3], [-.2, 1.1, .85, 1.05, 1.3], [.1, 1.1, .85, 1.05, 1.3], [.3, 1.1, .85, 1.05, 1.3], [0, 1.1, .8, 1.05, 1.3], [-.5, 1.1, .8, .7, 1.12]]
+  .map(([x, y, z, moon, shade]) => ({ d: new THREE.Vector3(x, y, z).normalize(), moon, shade }));
 // a dónde mira la cámara en cada parada: x, z, alto visible, ancho mínimo; y lo mismo en angosto
 const CAM = [[26, 9, 54, 80, 37], [-1, -7, 13, 23, 9.5], [11.6, -1.2, 14.5, 25, 11.5], [16, 8.8, 19.6, 30, 11], [28.4, 14.6, 22.5, 35, 12.5], [32.6, 29.6, 14.5, 25, 12], [46.6, 34, 17, 28, 15], [49.2, 36.7, 5, 8, 4.4]];
 // encuadres propios para pantallas angostas, donde la tarjeta tapa la mitad de abajo
 const SLIM = { 3: [13.6, 6.6, 17, 26, 15], 4: [28.8, 11, 22, 28, 16.5], 5: [32.8, 31.4, 14.5, 25, 17.5] };
 
-const DAWN = new THREE.Color('#ff8f6b');
+// el foco cálido de cada parada: x, alto, z, fuerza y alcance
+const SPOT = [[49.7, 1.75, 38, 9, 7], [1.6, 3.6, -2.6, 36, 15], [11.5, 4, -1.4, 46, 16], [18.5, 5, 14.4, 76, 19], [29.5, 6.5, 19, 80, 19], [34.6, 4.2, 30.6, 50, 17], [46.8, 5.5, 36.4, 50, 16], [49.7, 1.75, 38, 9, 7]];
 
 function start() {
   const canvas = $('#city'), gl = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-  gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFSoftShadowMap; gl.setClearColor('#a5cd6d');
+  gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFSoftShadowMap; gl.setClearColor('#304946'); uni.uNight.value = 1; uni.uLit.value = .72;
   const scene = new THREE.Scene(), cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 1, 260), eye = new THREE.Vector3(1, .9, 1).normalize().multiplyScalar(120);
-  const hemi = new THREE.HemisphereLight('#fff', '#999', 1.5), sun = new THREE.DirectionalLight('#fff', 3); sun.castShadow = true;
+  const hemi = new THREE.HemisphereLight('#4168dc', '#1f4558', 1.2), sun = new THREE.DirectionalLight('#a9bdff', 1); sun.castShadow = true;
   sun.shadow.mapSize.set(innerWidth < 900 ? 1536 : 2560, innerWidth < 900 ? 1536 : 2560); sun.shadow.bias = -.0004; sun.shadow.normalBias = .035; sun.shadow.radius = 2.5; scene.add(hemi, sun, sun.target);
   const mat = cityMaterial(), city = buildCity(scene, mat), life = buildLife(scene, mat, city.archive); life.setLamps(city.lamps);
 
@@ -65,10 +58,10 @@ function start() {
   function frame(t) {
     const raw = Math.min(.3, (t - last) / 1000), dt = Math.min(.05, raw); last = t; pace(raw); time += calm ? 0 : dt;
     const goal = where(); p = p === null || calm ? goal : p + (goal - p) * (1 - Math.exp(-raw * 9));
-    const i = Math.min(CAM.length - 2, Math.floor(p)), f = p - i, k = clamp((f - .16) / .68), e = k * k * k * (k * (k * 6 - 15) + 10), a = (!wide && SLIM[i]) || CAM[i], b = (!wide && SLIM[i + 1]) || CAM[i + 1], A = DAY[i], B = DAY[i + 1];
-    // el sol y la hora
-    dir.copy(A.d).lerp(B.d, e).normalize(); sun.color.copy(A.s).lerp(B.s, e); sun.intensity = mix(A.i, B.i, e); if (!i) sun.color.lerp(DAWN, Math.sin(e * Math.PI) * .75); hemi.color.copy(A.h).lerp(B.h, e); hemi.groundColor.copy(A.g).lerp(B.g, e); hemi.intensity = mix(A.a, B.a, e);
-    const night = mix(A.n, B.n, e); uni.uNight.value = night; life.warm.intensity = night * 9; uni.uLit.value = night * .72; root.classList.toggle('night', night > .5);
+    const i = Math.min(CAM.length - 2, Math.floor(p)), f = p - i, k = clamp((f - .16) / .68), e = k * k * k * (k * (k * 6 - 15) + 10), a = (!wide && SLIM[i]) || CAM[i], b = (!wide && SLIM[i + 1]) || CAM[i + 1], A = SKY[i], B = SKY[i + 1];
+    // la luna, y el foco que se apaga en un sitio y se prende en el siguiente
+    dir.copy(A.d).lerp(B.d, e).normalize(); sun.intensity = mix(A.moon, B.moon, e); hemi.intensity = mix(A.shade, B.shade, e);
+    { const c = e < .5 ? SPOT[i] : SPOT[i + 1], q = Math.abs(e * 2 - 1); life.warm.position.set(c[0], c[1], c[2]); life.warm.distance = c[4]; life.warm.intensity = c[3] * q * q; }
     // la cámara
     const asp = W / H, size = q => wide ? Math.max(q[2], q[3] / asp) : Math.max(q[4] / asp, q[2] * .8), h = mix(size(a), size(b), e), w = h * asp;
     const last7 = i === 6 ? e : 0, fx = wide ? mix(.7, .69, last7) : .5, fy = wide ? .5 : mix(.3, .36, last7);

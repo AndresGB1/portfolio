@@ -106,7 +106,7 @@ export function cityMaterial(extra = {}) {
       } else if (k == 4) {
         float n = vn(vWP.xz * .16) * .7 + vn(vWP.xz * .5) * .3;
         float c = n * 11.; float line = ln(c, .012) * (1. - smoothstep(.2, .6, fwidth(c)));
-        diffuseColor.rgb *= .97 + n * .09; diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * .86, line * .6);
+        diffuseColor.rgb *= .97 + n * .09; diffuseColor.rgb *= mix(vec3(1.), vec3(.74, .84, 1.08), uNight); diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * .86, line * .6);
       } else if (k == 5) glow = diffuseColor.rgb * (.12 + uNight * 1.1); else if (k == 6) glow = diffuseColor.rgb * uNight * .42;
       else if (k == 7) {                                  // la camisa a cuadros
         float a = (vWP.x - vWP.z) * 7.2, b = vWP.y * 9.5; vec2 q = fract(vec2(a, b));
