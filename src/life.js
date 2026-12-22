@@ -2,6 +2,8 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { Kit, COL, ROAD, sign, uni } from './city.js';
+import { buildAndres } from './andres.js';
+import { buildGato } from './gato.js';
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, t) => a + (b - a) * t;
 const ease = t => t * t * (3 - 2 * t), back = t => 1 + 2.7 * (t - 1) ** 3 + 1.7 * (t - 1) ** 2;
@@ -156,29 +158,7 @@ export function buildLife(scene, mat, archive) {
   part(toy[3], k => { k.geo(new RoundedBoxGeometry(1.9, 1.24, .3, 3, .06).translate(0, .72, 0), COL.white); k.face([[-.9, 1.3, .16], [0, .58, .175], [.9, 1.3, .16]], COL.blue); k.face([[-.86, .16, .156], [-.18, .74, .165], [-.86, 1.2, .156]], '#e6e0d0'); k.face([[.86, .16, .156], [.86, 1.2, .156], [.18, .74, .165]], '#e6e0d0'); k.cyl(0, 0, 0, .5, .12, COL.concrete, .5, 24); k.ball(.86, 1.34, .12, .2, COL.red); });
   let active = -1;
 
-  // ---- Andrés, sentado en el muro de la plaza con el computador
-  const me = new THREE.Group(); me.position.set(48.75, .58, 36.92); me.rotation.y = .72; me.scale.setScalar(1.12); scene.add(me);
-  const SKIN = '#dfa883', HAIR = '#1f1714', JEAN = '#26324d', SHIRT = '#2a5aa6';
-  const limb = (k, a, b, r, c, kind = 6) => { const p = new THREE.Vector3(...a), q = new THREE.Vector3(...b), d = q.clone().sub(p), g = new THREE.CapsuleGeometry(r, d.length(), 6, 14); g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize())); g.translate(...p.add(q).multiplyScalar(.5)); k.geo(g, c, kind); };
-  const oval = (k, x, y, z, a, b, c, col, kind = 6) => k.geo(new THREE.SphereGeometry(1, 26, 18).scale(a, b, c).translate(x, y, z), col, kind);
-  part(me, k => {
-    for (const s of [-1, 1]) { limb(k, [s * .09, .09, 0], [s * .3, .1, .15], .075, JEAN); limb(k, [s * .3, .09, .15], [-s * .06, .07, .29], .062, JEAN); k.geo(new RoundedBoxGeometry(.1, .085, .2, 3, .035).rotateY(-s * 1.05).translate(-s * .14, .055, .31), '#e9e6df', 6); }
-    k.geo(new RoundedBoxGeometry(.33, .4, .2, 5, .085).translate(0, .3, -.02), SHIRT, 7); oval(k, 0, .465, -.02, .185, .07, .1, SHIRT, 7);
-    k.geo(new THREE.CylinderGeometry(.045, .052, .1, 14).translate(0, .53, -.01), SKIN, 6); k.face([[-.035, .515, .078], [0, .43, .09], [.035, .515, .078]], '#f4f2ec', 6);
-    limb(k, [-.17, .43, -.01], [-.25, .25, .04], .052, SHIRT, 7); limb(k, [-.25, .25, .04], [-.12, .19, .2], .045, SHIRT, 7); oval(k, -.1, .19, .225, .042, .03, .045, SKIN);
-    k.geo(new RoundedBoxGeometry(.32, .018, .2, 2, .008).translate(0, .165, .23), '#c9ced1', 6); k.geo(new RoundedBoxGeometry(.32, .2, .014, 2, .006).rotateX(.32).translate(0, .265, .365), '#c9ced1', 6); k.geo(new THREE.CircleGeometry(.022, 16).rotateX(.32 - 0).translate(0, .27, .376), COL.taxi, 5);
-  });
-  const head = new THREE.Group(); head.position.set(0, .575, 0); me.add(head);
-  part(head, k => {
-    oval(k, 0, .11, 0, .112, .137, .117, SKIN); for (const s of [-1, 1]) { oval(k, s * .112, .1, -.005, .018, .032, .022, SKIN); oval(k, s * .042, .118, .107, .0125, .017, .01, '#1a1412'); k.geo(new RoundedBoxGeometry(.045, .011, .014, 2, .004).rotateZ(-s * .1).translate(s * .043, .156, .108), HAIR, 6); }
-    oval(k, 0, .085, .118, .014, .019, .016, '#d39a75'); k.geo(new THREE.TorusGeometry(.036, .0085, 8, 18, Math.PI).rotateZ(Math.PI).translate(0, .06, .108), '#fffaf4', 6);
-    k.geo(new THREE.SphereGeometry(1, 26, 14, 0, 6.2832, 0, 1.45).scale(.121, .125, .124).rotateX(-.34).translate(0, .142, -.012), HAIR, 6); for (const [x, y, z, q] of [[-.065, .235, .062, .046], [-.018, .252, .072, .052], [.035, .25, .066, .05], [.076, .226, .045, .042], [0, .258, .01, .06], [-.05, .245, 0, .056], [.052, .245, -.005, .056]]) oval(k, x, y, z, q * 1.15, q * .8, q, HAIR);
-    for (const s of [-1, 1]) k.geo(new RoundedBoxGeometry(.016, .062, .05, 2, .006).translate(s * .109, .15, .022), HAIR, 6);
-  });
-  const armR = new THREE.Group(); armR.position.set(.17, .43, -.01); me.add(armR);
-  const fore = new THREE.Group(); fore.position.set(.13, -.08, .03); armR.add(fore);
-  part(armR, k => limb(k, [0, 0, 0], [.13, -.08, .03], .052, SHIRT, 7)); part(fore, k => { limb(k, [0, 0, 0], [.03, .19, .03], .045, SHIRT, 7); oval(k, .036, .262, .036, .04, .05, .024, SKIN); for (let i = 0; i < 4; i++) limb(k, [.012 + i * .017, .29, .036], [.004 + i * .023, .335 - Math.abs(i - 1.5) * .008, .036], .0095, SKIN); limb(k, [.004, .255, .04], [-.022, .285, .044], .0105, SKIN); });
-
+  const andres = buildAndres(scene, mat), gato = buildGato(scene, mat);
   // el farol que lo alumbra de noche
   const warm = new THREE.PointLight('#ffad62', 0, 7, 1.6); warm.position.set(49.7, 1.75, 38); scene.add(warm);
 
@@ -217,7 +197,7 @@ export function buildLife(scene, mat, archive) {
     for (; q < n; q++) { const w = puff * Math.sin(puff * 14) * .02; set(floors, q, BX, .24 + q * FH - down, BZ, 0, 1 + w, 1, 1 + w); }
     if (fl) set(floors, q++, ...fl); floors.count = q; floors.instanceMatrix.needsUpdate = true; roofS.position.set(BX, .24 + n * FH - down, BZ);
 
-    { const w = Math.max(0, Math.sin(time * .9)) > .12 ? 1 : 0; fore.rotation.z = Math.sin(time * 7.5) * .3 * w - .12; head.rotation.z = Math.sin(time * 1.3) * .045; head.rotation.y = Math.sin(time * .6) * .16; }
+    andres.draw(time); gato.draw(time);
     for (let i = 0; i < 4; i++) { lift[i] += ((i === active ? 1 : 0) - lift[i]) * .12; toy[i].position.y = .39 + lift[i] * (.32 + Math.abs(Math.sin(time * 3.4)) * .16); toy[i].rotation.y = .62 + lift[i] * Math.sin(time * 1.7) * .22; }
     for (let i = 0; i < 50; i++) { const c = i % 10, r = Math.floor(i / 10), p = Math.max(0, Math.sin(time * (active === 0 ? 7 : 1.6) - c * .7 - r * 1.3) - .72) * .3; M.makeTranslation(-1 + c * .222, .3 - p, -.46 + r * .23); keys.setMatrixAt(i, M); } keys.instanceMatrix.needsUpdate = true;
     wins.forEach((w, i) => { if (i === 1 || i === 3) { const s = active === 1 ? Math.max(.001, w.scale.y - .06) : Math.min(1, w.scale.y + .04); w.scale.y = s; w.visible = s > .02; } else { const to = active === 1 ? (i / 2 - 1) * .62 : -.96 + i * .48; w.position.x += (to - w.position.x) * .1; } });
@@ -225,7 +205,7 @@ export function buildLife(scene, mat, archive) {
   }
   showV(); for (let i = 0; i < 620; i++) step(.08);
   stat.passed = 0; stat.denied = 0;
-  return { step, draw, stat, on: (n, f) => events[n] = f, setLamps, glow: glowMat, warm,
+  return { step, draw, stat, on: (n, f) => events[n] = f, setLamps, glow: glowMat, warm, andres, gato,
     pirate() { pirateNext++; wait = 0; const f = cars.findLast(c => !c.g && !c.bad && c.s < 6.5); if (f) { f.bad = true; pirateNext--; } },
     flood() { for (let i = 0; i < 24; i++) parcels.length < 84 && parcels.push({ x: 0, y: 9, z: 0, fx: 8 + Math.random() * 5, fy: 6 + i * .5, fz: -1.4, t: -i * .07, st: 'fly' }); },
     index(v) { stat.indexed = v; if (v && search && !search.hold) { search.i = 0; search.hold = .3; } }, deploy() { if (queueD < 2) queueD++; }, focus(i) { active = i; } };

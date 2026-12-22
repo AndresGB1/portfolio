@@ -11,16 +11,18 @@ let sd = 11;
 export const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
 const pick = a => a[Math.floor(rnd() * a.length)];
 
-// Junta muchas piezas en una sola malla. tipo: 0 liso, 1 ladrillo, 2 teja, 3 ventana, 4 pasto, 5 luz de noche, 6 se deja ver de noche, 7 camisa a cuadros
+// Junta muchas piezas en una sola malla. tipo: 0 liso, 1 ladrillo, 2 teja, 3 ventana, 4 pasto, 5 luz de noche, 6 se deja ver de noche, 7 camisa a cuadros, 8 como 6 pero suave
 export class Kit {
   constructor() { this.P = []; this.N = []; this.C = []; this.F = []; this.m = new THREE.Matrix4(); }
   at(x = 0, y = 0, z = 0, ry = 0) { this.m.makeRotationY(ry).setPosition(x, y, z); return this; }
   geo(g, color, kind = 0, seed = 0, local) {
     g = g.index ? g.toNonIndexed() : g.clone();
+    const raw = typeof color === 'function' && g.attributes.position.array.slice(); // color según el punto: (x, y, z) => THREE.Color
     if (local) g.applyMatrix4(local);
     g.applyMatrix4(this.m);
-    const p = g.attributes.position.array, n = g.attributes.normal.array, c = new THREE.Color(color);
+    const p = g.attributes.position.array, n = g.attributes.normal.array, one = raw ? null : new THREE.Color(color);
     for (let i = 0; i < p.length; i += 3) {
+      const c = one || color(raw[i], raw[i + 1], raw[i + 2]);
       this.P.push(p[i], p[i + 1], p[i + 2]); this.N.push(n[i], n[i + 1], n[i + 2]);
       this.C.push(c.r, c.g, c.b); this.F.push(kind, seed, 0, 0);
     }
@@ -72,15 +74,15 @@ export function cityMaterial(extra = {}) {
   m.onBeforeCompile = s => {
     Object.assign(s.uniforms, uni);
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>
-      attribute vec4 fx; varying vec4 vFx; varying vec3 vWP; varying vec3 vWN;`)
+      attribute vec4 fx; varying vec4 vFx; varying vec3 vOP; varying vec3 vON; varying vec3 vWP; varying vec3 vWN;`)
       .replace('#include <begin_vertex>', `#include <begin_vertex>
-      vFx = fx; vec4 q4 = vec4(transformed, 1.); vec3 qn = objectNormal;
+      vFx = fx; vOP = position; vON = normal; vec4 q4 = vec4(transformed, 1.); vec3 qn = objectNormal;
       #ifdef USE_INSTANCING
         q4 = instanceMatrix * q4; qn = mat3(instanceMatrix) * qn;
       #endif
       vWP = (modelMatrix * q4).xyz; vWN = normalize(mat3(modelMatrix) * qn);`);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
-      varying vec4 vFx; varying vec3 vWP; varying vec3 vWN; uniform float uNight, uLit; vec3 glow;
+      varying vec4 vFx; varying vec3 vOP; varying vec3 vON; varying vec3 vWP; varying vec3 vWN; uniform float uNight, uLit; vec3 glow;
       float h1(vec2 p){ return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5453); }
       float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f);
         return mix(mix(h1(i),h1(i+vec2(1,0)),f.x), mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x), f.y); }
@@ -108,10 +110,11 @@ export function cityMaterial(extra = {}) {
         float c = n * 11.; float line = ln(c, .012) * (1. - smoothstep(.2, .6, fwidth(c)));
         diffuseColor.rgb *= .97 + n * .09; diffuseColor.rgb *= mix(vec3(1.), vec3(.74, .84, 1.08), uNight); diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * .86, line * .6);
       } else if (k == 5) glow = diffuseColor.rgb * (.12 + uNight * 1.1); else if (k == 6) glow = diffuseColor.rgb * uNight * .42;
+      else if (k == 8) glow = diffuseColor.rgb * uNight * .17;
       else if (k == 7) {                                  // la camisa a cuadros
-        float a = (vWP.x - vWP.z) * 7.2, b = vWP.y * 9.5; vec2 q = fract(vec2(a, b));
-        float w = max(step(q.x, .3), 0.) * .5 + step(q.y, .3) * .5, d = step(abs(q.x - .65), .1) * .5 + step(abs(q.y - .65), .1) * .5;
-        diffuseColor.rgb = mix(mix(diffuseColor.rgb, vec3(.86, .9, .95), w * .9), vec3(.02, .05, .15), d * .75); glow = diffuseColor.rgb * uNight * .42;
+        vec3 ln8 = abs(vON); vec2 q = vec2(ln8.x > ln8.z ? vOP.z + .05 : vOP.x + .022, vOP.y) * 6.6; vec2 f = fract(q);
+        vec2 w = step(f, vec2(.27)) + step(vec2(.36), f) * step(f, vec2(.42)) + step(vec2(.49), f) * step(f, vec2(.55)), d = step(vec2(.64), f) * step(f, vec2(.9));
+        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.9, .92, .93), (w.x + w.y) * .46); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.02, .06, .17), (d.x + d.y) * .36); glow = diffuseColor.rgb * uNight * .17;
       }
       if (an.y < .5 && k != 4) diffuseColor.rgb *= mix(.74, 1., smoothstep(0., 1.3, vWP.y));`)
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += glow;');

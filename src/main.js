@@ -24,9 +24,9 @@ document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click
 const SKY = [[-.5, 1.1, .8, .7, 1.12], [-.5, 1.1, .8, 1.05, 1.3], [-.4, 1.1, .8, 1.05, 1.3], [-.2, 1.1, .85, 1.05, 1.3], [.1, 1.1, .85, 1.05, 1.3], [.3, 1.1, .85, 1.05, 1.3], [0, 1.1, .8, 1.05, 1.3], [-.5, 1.1, .8, .7, 1.12]]
   .map(([x, y, z, moon, shade]) => ({ d: new THREE.Vector3(x, y, z).normalize(), moon, shade }));
 // a dónde mira la cámara en cada parada: x, z, alto visible, ancho mínimo; y lo mismo en angosto
-const CAM = [[26, 9, 54, 80, 37], [-1, -7, 13, 23, 9.5], [11.6, -1.2, 14.5, 25, 11.5], [16, 8.8, 19.6, 30, 11], [28.4, 14.6, 22.5, 35, 12.5], [32.6, 29.6, 14.5, 25, 12], [46.6, 34, 17, 28, 15], [49.2, 36.7, 5, 8, 4.4]];
+const CAM = [[26, 9, 54, 80, 37], [-1, -7, 13, 23, 9.5], [11.6, -1.2, 14.5, 25, 11.5], [16, 8.8, 19.6, 30, 11], [28.4, 14.6, 22.5, 35, 12.5], [32.6, 29.6, 14.5, 25, 12], [46.6, 34, 17, 28, 15], [49.15, 36.75, 4.5, 7.2, 4]];
 // encuadres propios para pantallas angostas, donde la tarjeta tapa la mitad de abajo
-const SLIM = { 3: [13.6, 6.6, 17, 26, 15], 4: [28.8, 11, 22, 28, 16.5], 5: [32.8, 31.4, 14.5, 25, 17.5] };
+const SLIM = { 3: [13.6, 6.6, 17, 26, 15], 4: [28.8, 11, 22, 28, 16.5], 5: [32.8, 31.4, 14.5, 25, 17.5], 7: [49.2, 36.8, 3.6, 7.2, 3.1] };
 
 // el foco cálido de cada parada: x, alto, z, fuerza y alcance
 const SPOT = [[49.7, 1.75, 38, 9, 7], [1.6, 3.6, -2.6, 36, 15], [11.5, 4, -1.4, 46, 16], [18.5, 5, 14.4, 76, 19], [29.5, 6.5, 19, 80, 19], [34.6, 4.2, 30.6, 50, 17], [46.8, 5.5, 36.4, 50, 16], [49.7, 1.75, 38, 9, 7]];
@@ -54,6 +54,8 @@ function start() {
   document.querySelectorAll('#taller li a').forEach((a, i) => { a.onpointerenter = a.onfocus = () => life.focus(i); a.onpointerleave = a.onblur = () => life.focus(-1); });
   const nums = { ok: () => life.stat.passed, no: () => life.stat.denied, q: () => life.stat.queue, b: () => life.stat.busy, d: () => life.stat.opened, v: () => 'v' + life.stat.version }, els = Object.keys(nums).map(k => [$('#n-' + k), nums[k]]);
 
+  // el muñequito y el gato miran el cursor; con el dedo no hay cursor, así que miran al frente
+  let mouse = null; addEventListener('pointermove', e => { mouse = e.pointerType === 'mouse' ? { x: e.clientX, y: e.clientY } : null; }); document.documentElement.addEventListener('pointerleave', () => { mouse = null; });
   let p = null, last = performance.now(), stop = -1, tick = 0, time = 0; const T = new THREE.Vector3(), v = new THREE.Vector3(), dir = new THREE.Vector3();
   function frame(t) {
     const raw = Math.min(.3, (t - last) / 1000), dt = Math.min(.05, raw); last = t; pace(raw); time += calm ? 0 : dt;
@@ -79,6 +81,7 @@ function start() {
 
     if (!calm) life.step(dt); else if (busy > 0) { busy -= dt; life.step(dt); time += dt; }
     life.draw(time); if (!(tick++ % 6)) for (const [el, g] of els) { const x = String(g()); if (el.textContent !== x) el.textContent = x; }
+    if (p > 5.5) for (const who of [life.andres, life.gato]) { who.head.getWorldPosition(v).project(cam); who.look(mouse ? clamp((mouse.x / W * 2 - 1 - v.x) * 1.3, -1, 1) : 0, mouse ? clamp((mouse.y / H * 2 - 1 + v.y) * 1.3, -1, 1) : 0, !!mouse); }
     if (tagAt) { v.copy(tagAt).project(cam); tag.style.transform = `translate(calc(${(v.x + 1) / 2 * W}px - 50%), calc(${(1 - v.y) / 2 * H}px - 100% - 8px))`; tag.style.opacity = t < tagT && p > .3 && p < 1.7 ? 1 : 0; if (t > tagT + 400) tagAt = null; }
     gl.shadowMap.autoUpdate = soft === 1 || tick % 2 === 0; gl.render(scene, cam); if (!city.first) { city.first = performance.now(); canvas.classList.add('on'); }
   }
