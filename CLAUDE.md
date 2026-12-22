@@ -11,7 +11,7 @@ Sitio público: https://andresgb1.github.io/portfolio/ (React 19, Vite, Tailwind
 - `src/index.css`: los colores (variables, modo claro y oscuro según el sistema) y la tela a cuadros (`.cloth`), hecha solo con CSS.
 - `src/links.js`: correo, GitHub y LinkedIn.
 - `src/components/`: `Hero` (portada), `Projects` y `Demos` (los dibujos con botón), `Experience`, `About` (herramientas y estudios), `Footer`.
-- `public/assets/profile/andres-galvis.jpg`: la foto, la misma de GitHub (460 px, el máximo que da GitHub). `andres-recorte.webp` es esa foto sin el cielo ni el edificio de la izquierda, ampliada; la portada usa el recorte. Con la foto original en alta se vería más nítida.
+- `public/assets/profile/andres-galvis.jpg`: la foto, la misma de GitHub (460 px, el máximo que da GitHub). `src/assets/andres-recorte.webp` (ahí para que Vite le cambie el nombre y no quede la vieja guardada en el navegador) es esa foto sin el cielo ni el edificio de la izquierda, ampliada; la portada usa el recorte. Con la foto original en alta se vería más nítida.
 - `public/Andres-Galvis-CV-*.pdf`: las hojas de vida que se descargan.
 
 ## Decisiones (22 dic 2026)

@@ -1,3 +1,4 @@
+import recorte from '../assets/andres-recorte.webp'
 import { useLang } from '../i18n'
 import { EMAIL, GITHUB, LINKEDIN, asset } from '../links'
 
@@ -38,7 +39,7 @@ export default function Hero() {
             <span className="block lg:inline">Andrés</span>{' '}
             <span className="block lg:inline">Galvis</span>
           </h1>
-          <img className="cutout" src={asset('assets/profile/andres-recorte.webp')} alt={t.hero.photoAlt} width="1104" height="1104" />
+          <img className="cutout" src={recorte} alt={t.hero.photoAlt} width="1104" height="1104" />
           <Intro className="hidden relative max-w-[calc(44*var(--u))] pb-12 pt-10 lg:block" />
         </div>
       </div>
