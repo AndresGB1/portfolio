@@ -1,65 +1,45 @@
-import { ArrowUpRight } from 'lucide-react'
 import { useLang } from '../i18n'
 import { GITHUB, asset } from '../links'
-import Section from './Section'
+import { KeyboardDemo, MapDemo, SwitcherDemo } from './Demos'
 
-/* Repos públicos. El texto de cada uno está en i18n.jsx, con la misma clave. */
-const FEATURED = { key: 'thunderbird', repo: 'thunderbird-modern-theme', tech: 'CSS, JavaScript' }
-const OTHERS = [
-  { key: 'alttab', repo: 'alt-tab-libre', tech: 'Swift' },
-  { key: 'redmi', repo: 'redmi-pad-pro-keyboard-fix', tech: 'Python' },
-  { key: 'wifi', repo: 'arkon_data', tech: 'FastAPI, PostGIS, Docker' },
-]
-
-function RepoLink({ repo, name, children }) {
+/* Solo repos públicos. Los textos están en i18n.jsx. */
+function Story({ p, className = '' }) {
   return (
-    <a
-      href={`${GITHUB}/${repo}`}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={`${children}: ${name}`}
-      className="link inline-flex items-center gap-1 font-medium"
-    >
-      {children}
-      <ArrowUpRight size={17} aria-hidden="true" />
-    </a>
+    <div className={`max-w-[33em] ${className}`}>
+      <h3 className="text-[clamp(1.5rem,2.5vw,2rem)] font-extrabold leading-[1.1] tracking-[-0.01em]">{p.title}</h3>
+      {p.text.map((par) => <p key={par} className="mt-3">{par}</p>)}
+      <p className="mt-3">
+        <a className="font-bold" href={`${GITHUB}/${p.repo}`} target="_blank" rel="noopener noreferrer">{p.repo}</a>
+        <span className="text-mut">, {p.tech}</span>
+      </p>
+    </div>
   )
 }
 
 export default function Projects() {
   const { t } = useLang()
-  const text = t.projects.items
-  const main = text[FEATURED.key]
-
+  const { heading, intro, keyboard, switcher, mail, wifi } = t.projects
   return (
-    <Section id="projects" title={t.projects.heading} intro={t.projects.sub}>
-      <article className="grid items-center gap-8 md:grid-cols-[1.45fr_1fr] md:gap-12">
-        <img
-          src={asset('assets/thunderbird-theme.webp')}
-          alt={main.imageAlt}
-          width="1400"
-          height="884"
-          loading="lazy"
-          className="h-auto w-full rounded-xl"
-        />
-        <div>
-          <h3 className="text-2xl font-bold tracking-tight">{main.title}</h3>
-          <p className="mt-3 leading-relaxed">{main.description}</p>
-          <p className="mt-3 text-mut">{FEATURED.tech}</p>
-          <p className="mt-5"><RepoLink repo={FEATURED.repo} name={main.title}>{t.projects.code}</RepoLink></p>
-        </div>
-      </article>
+    <section>
+      <h2 className="title">{heading}</h2>
+      <p className="mt-4 max-w-[33em] text-[1.15rem]">{intro}</p>
 
-      <div className="mt-14 grid gap-10 border-t border-line pt-10 md:grid-cols-3">
-        {OTHERS.map(({ key, repo, tech }) => (
-          <article key={key} className="flex flex-col items-start">
-            <h3 className="text-xl font-bold tracking-tight">{text[key].title}</h3>
-            <p className="mt-3 leading-relaxed">{text[key].description}</p>
-            <p className="mb-5 mt-3 text-mut">{tech}</p>
-            <p className="mt-auto"><RepoLink repo={repo} name={text[key].title}>{t.projects.code}</RepoLink></p>
-          </article>
-        ))}
+      <div className="mt-12 space-y-20 lg:space-y-28">
+        <article className="grid grid-cols-1 items-center gap-x-14 gap-y-7 lg:grid-cols-[1.35fr_1fr]">
+          <KeyboardDemo />
+          <Story p={keyboard} />
+        </article>
+
+        <article>
+          <img src={asset('assets/thunderbird-theme.webp')} alt={mail.imageAlt} width="1400" height="884" loading="lazy" className="aspect-[4/3] w-full object-cover object-left sm:aspect-[2/1] sm:object-[50%_35%]" />
+          <Story p={mail} className="mt-7" />
+        </article>
+
+        <div className="grid grid-cols-1 gap-x-10 gap-y-20 lg:grid-cols-2 lg:grid-rows-[1fr_auto] lg:gap-y-0">
+          <article className="lg:row-span-2 lg:grid lg:grid-rows-subgrid"><SwitcherDemo /><Story p={switcher} className="mt-7" /></article>
+          <article className="lg:row-span-2 lg:grid lg:grid-rows-subgrid"><MapDemo /><Story p={wifi} className="mt-7" /></article>
+        </div>
       </div>
-    </Section>
+    </section>
   )
 }

@@ -1,75 +1,29 @@
 import { useLang } from '../i18n'
-import Section from './Section'
 
 export default function Experience() {
   const { t } = useLang()
-  const { jobs, earlier, education, certifications } = t.experience
-
+  const { heading, jobs, earlier } = t.experience
   return (
-    <Section id="experience" title={t.experience.heading}>
-      <ol>
+    <section>
+      <h2 className="title">{heading}</h2>
+      <div className="mt-12">
         {jobs.map((job) => (
-          <li key={job.company} className="grid gap-x-10 gap-y-3 border-t border-line py-9 first:border-t-0 first:pt-0 md:grid-cols-[190px_1fr]">
-            <div className="text-mut md:pt-1">
-              <p className="font-medium tabular-nums text-soft">{job.period}</p>
-              <p>{job.location}</p>
-              {job.current && (
-                <p className="mt-2 inline-flex items-center gap-2 font-medium text-accent">
-                  <span className="size-2 rounded-full bg-accent" aria-hidden="true" />
-                  {t.experience.current}
-                </p>
-              )}
-            </div>
+          <article key={job.company} className="grid gap-x-14 gap-y-3 border-t-2 border-ink py-7 lg:grid-cols-[1fr_1.35fr] lg:py-9">
             <div>
-              <h3 className="text-2xl font-bold tracking-tight">{job.company}</h3>
-              <p className="mt-1 text-lg font-medium text-role">{job.title}</p>
-              {job.context && <p className="mt-3 max-w-[65ch] text-soft">{job.context}</p>}
-              <ul className="mt-4 max-w-[65ch] list-disc space-y-2 pl-5 leading-relaxed marker:text-accent">
-                {job.description.map((item) => <li key={item}>{item}</li>)}
-              </ul>
-              <p className="mt-4 text-mut">{job.technologies.join(' · ')}</p>
+              <h3 className="text-[clamp(1.6rem,3vw,2.3rem)] font-black leading-[1.05] tracking-[-0.015em]">{job.company}</h3>
+              {job.client && <p className="text-[1.15rem] font-bold">{job.client}</p>}
+              <p className="mt-2 text-mut">{job.title}, {job.place}<br />{job.period}</p>
             </div>
-          </li>
+            <p className="max-w-[36em] lg:pt-1">{job.text}</p>
+          </article>
         ))}
-      </ol>
-
-      <div className="border-t border-line pt-9">
-        <h3 className="text-xl font-bold">{t.experience.earlierHeading}</h3>
-        <ul className="mt-4 space-y-4 md:space-y-2">
-          {earlier.map((job) => (
-            <li key={job.company} className="grid gap-x-10 md:grid-cols-[190px_1fr]">
-              <span className="tabular-nums text-mut">{job.period}</span>
-              <span><strong className="font-semibold text-ink">{job.company}</strong>, {job.title}</span>
-            </li>
-          ))}
-        </ul>
+        {earlier.map((job) => (
+          <article key={job.company} className="grid gap-x-14 border-t border-rule py-4 lg:grid-cols-[1fr_1.35fr]">
+            <h3 className="font-bold">{job.company}</h3>
+            <p>{job.title}, <span className="text-mut">{job.period}</span></p>
+          </article>
+        ))}
       </div>
-
-      <div className="mt-14 grid gap-12 md:grid-cols-2">
-        <div>
-          <h3 className="text-xl font-bold">{t.experience.educationHeading}</h3>
-          <ul className="mt-4 space-y-5">
-            {education.map((e) => (
-              <li key={e.title}>
-                <p className="font-semibold text-ink">{e.title}</p>
-                <p>{e.institution}, <span className="tabular-nums text-mut">{e.period}</span></p>
-                <p className="text-mut">{e.description}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <h3 className="text-xl font-bold">{t.experience.certificationsHeading}</h3>
-          <ul className="mt-4 space-y-3">
-            {certifications.map((c) => (
-              <li key={c.name}>
-                <p className="font-semibold text-ink">{c.name}</p>
-                <p className="text-mut">{c.platform}, {c.date}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </Section>
+    </section>
   )
 }
