@@ -1,49 +1,126 @@
-import recorte from '../assets/andres-recorte.webp'
+import { useEffect, useRef, useState } from 'react'
+import day from '../assets/andres-bogota.avif'
+import night from '../assets/andres-bogota-night.avif'
 import { useLang } from '../i18n'
-import { EMAIL, GITHUB, LINKEDIN, asset } from '../links'
+import { asset } from '../links'
+import { ContactLinks, Icon, ImageViewer } from './UI'
 
-function Intro({ className }) {
-  const { t } = useLang()
+function useTheme() {
+  const root = document.documentElement
+  const [dark, setDark] = useState(root.dataset.mode === 'dark')
+  const [automatic, setAutomatic] = useState(!root.dataset.theme)
+  useEffect(() => {
+    if (!automatic) return
+    const media = window.matchMedia('(prefers-color-scheme: dark)')
+    const sync = () => setDark(media.matches)
+    media.addEventListener('change', sync)
+    return () => media.removeEventListener('change', sync)
+  }, [automatic])
+
+  useEffect(() => {
+    root.dataset.mode = dark ? 'dark' : 'light'
+    document.querySelector('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue('--paper').trim()
+    if (!automatic) {
+      try { localStorage.setItem('portfolio-theme', root.dataset.mode) } catch { /* storage unavailable */ }
+    }
+  }, [automatic, dark, root])
+
+  function toggle() {
+    setAutomatic(false)
+    setDark(value => !value)
+  }
+  return [dark, toggle]
+}
+
+function Navigation({ dark, onTheme }) {
+  const { t, lang, setLang } = useLang()
+  const [open, setOpen] = useState(false)
+  const menu = useRef(null)
+  const header = useRef(null)
+  const links = ['work', 'projects', 'skills', 'contact']
+
+  useEffect(() => {
+    if (!open) return
+    function dismiss(e) {
+      if (!header.current.contains(e.target)) setOpen(false)
+    }
+    function escape(e) {
+      if (e.key === 'Escape') {
+        setOpen(false)
+        menu.current.focus()
+      }
+    }
+    document.addEventListener('pointerdown', dismiss)
+    document.addEventListener('focusin', dismiss)
+    document.addEventListener('keydown', escape)
+    return () => {
+      document.removeEventListener('pointerdown', dismiss)
+      document.removeEventListener('focusin', dismiss)
+      document.removeEventListener('keydown', escape)
+    }
+  }, [open])
+
   return (
-    <div className={className}>
-      <p className="text-[clamp(1.6rem,3.1vw,2.5rem)] font-semibold leading-[1.1] tracking-[-0.025em]">{t.hero.statement}</p>
-      <p className="mt-4">{t.hero.now}</p>
-      <p className="mt-5"><a className="text-[1.15rem] font-semibold" href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
-      <p className="mt-1 flex flex-wrap gap-x-5">
-        <a href={asset(t.cvFile)} target="_blank" rel="noopener noreferrer">{t.hero.cv}</a>
-        <a href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href={GITHUB} target="_blank" rel="noopener noreferrer">GitHub</a>
-      </p>
-    </div>
+    <header className="masthead" ref={header}>
+      <div className="sheet bar">
+        <a className="mark" href="#top" aria-label="AG. Andrés Galvis" onClick={() => setOpen(false)}>AG<span>.</span></a>
+        <div className="controls">
+          <div className="languages">
+            {['en', 'es'].map(code => (
+              <button key={code} lang={code} aria-label={code === 'en' ? 'EN · English' : 'ES · Español'} aria-pressed={lang === code}
+                onClick={() => setLang(code)}>{code.toUpperCase()}</button>
+            ))}
+          </div>
+          <button className="mode" aria-label={dark ? t.nav.light : t.nav.dark} title={dark ? t.nav.light : t.nav.dark} onClick={onTheme}>
+            <Icon name={dark ? 'sun' : 'moon'} size={21} />
+          </button>
+          <button ref={menu} className="menu" aria-expanded={open} aria-controls="sections" aria-label={open ? t.nav.close : t.nav.label} onClick={() => setOpen(!open)}>
+            <Icon name={open ? 'close' : 'menu'} size={24} />
+          </button>
+        </div>
+        <nav className={open ? 'is-open' : ''} id="sections" aria-label={t.nav.label}>
+          {links.map(id => <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>{t.nav[id]}</a>)}
+        </nav>
+      </div>
+    </header>
+  )
+}
+
+const clock = new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Bogota', hour: '2-digit', minute: '2-digit' })
+
+function Location() {
+  const [time, setTime] = useState(() => clock.format())
+  useEffect(() => {
+    const id = setInterval(() => setTime(clock.format()), 10000)
+    return () => clearInterval(id)
+  }, [])
+  return (
+    <p className="location mono">
+      <Icon name="pin" size={16} /> Bogotá, Colombia <span aria-hidden="true">/</span> <time dateTime={time}>{time} COT</time>
+    </p>
   )
 }
 
 export default function Hero() {
-  const { t, lang, toggle } = useLang()
+  const { t } = useLang()
+  const [dark, toggleTheme] = useTheme()
   return (
-    <header>
-      <div className="cloth cover-cloth">
-        <div className="sheet cover relative">
-          <div className="flex items-baseline justify-between gap-4 py-4 text-[clamp(0.8rem,4vw,1rem)]">
-            <nav className="flex gap-x-[3.6vw] sm:gap-x-7" aria-label={t.nav.label}>
-              <a href="#work">{t.nav.work}</a>
-              <a href="#projects">{t.nav.projects}</a>
-              <a href="#contact">{t.nav.contact}</a>
-            </nav>
-            <button type="button" onClick={toggle} aria-label={lang === 'es' ? 'English' : 'Español'} lang={lang === 'es' ? 'en' : 'es'} className="underline underline-offset-[3px]">
-              <span className="sm:hidden">{lang === 'es' ? 'EN' : 'ES'}</span>
-              <span className="hidden sm:inline">{lang === 'es' ? 'English' : 'Español'}</span>
-            </button>
-          </div>
-          <h1 className="name pt-6 lg:pt-2">
-            <span className="block lg:inline">Andrés</span>{' '}
-            <span className="block lg:inline">Galvis</span>
-          </h1>
-          <img className="cutout" src={recorte} alt={t.hero.photoAlt} width="1104" height="1104" />
-          <Intro className="hidden relative max-w-[calc(44*var(--u))] pb-12 pt-10 lg:block" />
+    <>
+      <a className="skip" href="#work">{t.nav.skip}</a>
+      <Navigation dark={dark} onTheme={toggleTheme} />
+      <div className="sheet hero">
+        <div className="intro">
+          <Location />
+          <h1>Andrés <br />Galvis<span aria-hidden="true">.</span></h1>
+          <p className="role">{t.hero.statement}</p>
+          <p className="bio">{t.hero.now}</p>
+          <ContactLinks />
         </div>
+        <ImageViewer className="portrait" src={asset('assets/profile/andres-galvis.jpg')} label={t.hero.view} alt={t.hero.photoAlt}>
+          <img fetchPriority="high" width="1402" height="1122" src={dark ? night : day} alt={t.hero.drawing} />
+          <span className="photo-hint"><Icon name="camera" size={17} /> {t.hero.view}</span>
+        </ImageViewer>
       </div>
-      <div className="sheet pt-8 lg:hidden"><Intro className="max-w-[34em]" /></div>
-    </header>
+    </>
   )
 }

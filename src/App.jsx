@@ -9,7 +9,7 @@ export default function App() {
   return (
     <LangProvider>
       <Hero />
-      <main className="sheet space-y-24 py-20 lg:space-y-36 lg:py-32">
+      <main className="sheet">
         <Experience />
         <Projects />
         <About />

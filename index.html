@@ -6,18 +6,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Andrés Felipe Galvis Bolívar - Senior Backend & Cloud Engineer. Java, Spring Boot, AWS, Kafka, microservicios y APIs REST. 5+ años de experiencia." />
     <meta name="author" content="Andrés Felipe Galvis Bolívar" />
-    <meta name="theme-color" content="#1f4b8f" />
+    <meta name="theme-color" content="#f9f7f1" />
     <meta property="og:type" content="profile" />
     <meta property="og:title" content="Andrés Galvis | Senior Backend & Cloud Engineer" />
     <meta property="og:description" content="Java, Spring Boot, AWS, Kafka. 5+ years building backend services." />
     <meta property="og:url" content="https://andresgb1.github.io/portfolio/" />
     <meta property="og:image" content="https://andresgb1.github.io/portfolio/assets/profile/andres-galvis.jpg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+    <script>
+      const root = document.documentElement
+      try {
+        const theme = localStorage.getItem('portfolio-theme')
+        if (theme === 'light' || theme === 'dark') root.dataset.theme = theme
+      } catch {}
+      root.dataset.mode = root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+    </script>
     <title>Andrés Galvis | Senior Backend & Cloud Engineer</title>
   </head>
-  <body>
+  <body id="top">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

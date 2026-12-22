@@ -1,19 +1,42 @@
+import { useEffect, useState } from 'react'
 import { useLang } from '../i18n'
-import { EMAIL, GITHUB, LINKEDIN, asset } from '../links'
+import { EMAIL } from '../links'
+import { ContactLinks, Icon } from './UI'
 
 export default function Footer() {
   const { t } = useLang()
+  const [status, setStatus] = useState('')
+  useEffect(() => {
+    if (!status) return
+    const timer = setTimeout(() => setStatus(''), 2500)
+    return () => clearTimeout(timer)
+  }, [status])
+
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(EMAIL)
+      setStatus('copied')
+    } catch {
+      setStatus('failed')
+    }
+  }
+
   return (
-    <footer id="contact" className="cloth">
-      <div className="sheet py-16 sm:py-24">
-        <p className="max-w-[12em] text-[clamp(2.6rem,7vw,5.6rem)] font-bold leading-[0.95] tracking-[-0.045em]">{t.footer.call}</p>
-        <p className="mt-6 max-w-[33em] text-[1.15rem]">{t.footer.open}</p>
-        <p className="mt-6"><a className="break-words text-[clamp(1.3rem,3vw,2rem)] font-bold" href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
-        <p className="mt-3 flex flex-wrap gap-x-5">
-          <a href={asset(t.cvFile)} target="_blank" rel="noopener noreferrer">{t.hero.cv}</a>
-          <a href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a href={GITHUB} target="_blank" rel="noopener noreferrer">GitHub</a>
-        </p>
+    <footer id="contact">
+      <div className="sheet">
+        <h2>{t.footer.call}<span aria-hidden="true">{t.footer.call.endsWith('?') ? '' : '.'}</span></h2>
+        <p>{t.footer.open}</p>
+        <div className="email">
+          <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          <button onClick={copyEmail} aria-label={t.footer.copy} title={t.footer.copy}>
+            <Icon name={status === 'copied' ? 'check' : 'copy'} />
+          </button>
+          <span role="status">{t.footer[status]}</span>
+        </div>
+        <div className="footer-links">
+          <ContactLinks />
+          <a className="text-action" href="#top">{t.footer.top} <Icon name="up" size={17} /></a>
+        </div>
       </div>
     </footer>
   )

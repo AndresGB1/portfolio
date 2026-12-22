@@ -7,59 +7,68 @@ import { createContext, useContext, useEffect, useState } from 'react'
 
 const es = {
   cvFile: 'Andres-Galvis-CV-ES.pdf',
-  nav: { label: 'Secciones', work: 'Experiencia', projects: 'Proyectos', contact: 'Contacto' },
+  nav: {
+    label: 'Secciones', work: 'Experiencia', projects: 'Proyectos', skills: 'Habilidades', contact: 'Contacto',
+    light: 'Activar modo claro', dark: 'Activar modo oscuro', close: 'Cerrar', skip: 'Ir a la experiencia',
+  },
   hero: {
-    statement: 'Ingeniero backend y cloud senior, en Bogotá.',
-    now: 'Llevo más de cinco años construyendo servicios en Java y Spring Boot sobre AWS. Hoy trabajo en AgileEngine para Mark43, una plataforma que usan agencias de policía, y lidero la seguridad del inicio de sesión y el control de acceso.',
-    cv: 'Hoja de vida (PDF)',
+    statement: 'Ingeniero senior de backend y cloud',
+    now: 'Llevo más de cinco años desarrollando servicios en Java y Spring Boot sobre AWS. En AgileEngine lidero la seguridad de la autenticación y el control de acceso para Mark43.',
+    cv: 'Hoja de vida', email: 'Correo',
+    view: 'Ver foto original',
+    drawing: 'Ilustración de Andrés con Monserrate y el centro de Bogotá al fondo',
     photoAlt: 'Andrés, de camisa a cuadros azul, sentado en un muro de piedra frente a un edificio antiguo con cúpula',
   },
   experience: {
-    heading: 'Dónde he trabajado',
+    heading: 'Experiencia', expand: 'Ver todo', collapse: 'Cerrar todo',
     jobs: [
-      { company: 'AgileEngine', client: 'para Mark43', title: 'Software Engineer', place: 'remoto', period: 'jun 2026 a hoy',
-        text: 'Mark43 es una plataforma de seguridad pública para agencias de policía. Lidero el endurecimiento de seguridad en autenticación y control de acceso, y mantengo servicios backend en Java. También hago pantallas en React y Redux sobre las APIs y opero cargas en AWS y Kubernetes.' },
-      { company: 'Digital Profit', client: 'para Seguros Bolívar', title: 'Software Engineer', place: 'Bogotá', period: 'feb a jul 2026',
-        text: 'Full-stack en El Libertador, una de las plataformas core de pólizas de la aseguradora. Pasé el trabajo pesado a procesos asíncronos con Lambda, SQS y S3, dejé la infraestructura en Terraform y puse observabilidad con CloudWatch.' },
-      { company: 'Bioagrícola del Llano', title: 'Full-Stack / Backend Engineer', place: 'remoto', period: 'ene 2023 a feb 2026',
-        text: 'Tres años con los microservicios en Spring Boot que llevan la lógica central del negocio. Bajé los tiempos de respuesta de las APIs rehaciendo el modelo de datos y las consultas, metí GraphQL en servicios internos para que no trajeran datos de más, y los despliegues se volvieron más estables con versionado y pruebas automáticas.' },
-      { company: 'JalaSoft', title: 'DevOps / Cloud Engineer', place: 'remoto', period: 'sep 2022 a feb 2023',
-        text: 'Pipelines de CI/CD en GitHub Actions para aplicaciones en React, Python y Spring Boot, y módulos de Terraform que bajaron el tiempo de despliegue y el costo de la infraestructura en AWS.' },
+      { company: 'AgileEngine', client: 'para Mark43', title: 'Software Engineer', place: 'remoto', period: 'jun 2026 – hoy',
+        text: 'Mark43 es una plataforma de seguridad pública para agencias de policía. Lidero las mejoras de seguridad en la autenticación y el control de acceso. También mantengo servicios en Java, desarrollo interfaces en React y Redux y gestiono aplicaciones en AWS y Kubernetes.' },
+      { company: 'Digital Profit', client: 'para Seguros Bolívar', title: 'Software Engineer', place: 'Bogotá', period: 'feb – jul 2026',
+        text: 'Trabajé en el frontend y el backend de El Libertador, una plataforma de gestión de pólizas. Pasé las tareas más pesadas a procesos asíncronos con Lambda, SQS y S3, definí la infraestructura con Terraform y configuré el monitoreo en CloudWatch.' },
+      { company: 'Bioagrícola del Llano', title: 'Full-Stack / Backend Engineer', place: 'remoto', period: 'ene 2023 – feb 2026',
+        text: 'Durante tres años desarrollé microservicios en Spring Boot. Reduje los tiempos de respuesta de las API al rediseñar el modelo de datos y las consultas. Usé GraphQL para que los servicios internos pidieran solo los datos necesarios y estabilicé los despliegues con control de versiones y pruebas automáticas.' },
+      { company: 'JalaSoft', title: 'DevOps / Cloud Engineer', place: 'remoto', period: 'sep 2022 – feb 2023',
+        text: 'Automaticé la integración y el despliegue de aplicaciones en React, Python y Spring Boot con GitHub Actions. Creé módulos de Terraform que redujeron el tiempo de despliegue y el costo de la infraestructura en AWS.' },
     ],
     earlier: [
-      { company: 'SkillNet IT Experts', title: 'Backend Developer', period: 'ago a oct 2022' },
-      { company: 'Roland Impresores', title: 'Full-Stack Developer', period: 'may 2021 a jul 2022' },
+      { company: 'SkillNet IT Experts', title: 'Backend Developer', period: 'ago – oct 2022' },
+      { company: 'Roland Impresores', title: 'Full-Stack Developer', period: 'may 2021 – jul 2022' },
     ],
   },
   projects: {
-    heading: 'Cosas que he arreglado',
-    intro: 'Cuando algo que uso todos los días me molesta, termino abriéndolo. Estas quedaron públicas.',
+    heading: 'Proyectos', more: 'Más en GitHub', preview: 'Ampliar captura',
+    others: [
+      ['workLinker-Back', 'WorkLinker', 'API para publicar y consultar ofertas de empleo.', 'Java, Spring Boot, JPA'],
+      ['tf-aws-ci-homework', 'Red en AWS', 'Configuración de una VPC con una subred pública y una instancia EC2.', 'Terraform, AWS'],
+      ['chat-socket', 'Chat en tiempo real', 'Mensajes, usuarios conectados y avisos de escritura.', 'React, Socket.IO'],
+    ],
     keyboard: { repo: 'redmi-pad-pro-keyboard-fix', tech: 'Python', title: 'Un teclado que se desconectaba cada 30 segundos',
         text: ['Le puse el teclado de una Redmi Pad 2 Pro a una Redmi Pad Pro. La tableta lo veía desactualizado, trataba de instalarle el firmware equivocado, fallaba y volvía a empezar.',
           'Cambié el número de versión dentro del firmware oficial y corregí su CRC. Ahora la tableta dice «Keyboard unnecessary upgrade» y lo deja quieto, sin root.'] },
-    switcher: { repo: 'alt-tab-libre', tech: 'Swift, macOS', title: 'El último AltTab gratis',
+    switcher: { repo: 'alt-tab-libre', tech: 'Swift, macOS', title: 'AltTab sin ventanas fantasma',
         text: ['AltTab pasó varias funciones a su versión de pago y la última versión libre dejó de estar para descargar. Mantengo un fork de esa versión, la 10.12.0.',
           'De paso le quité las ventanas fantasma: las que algunas apps dejan invisibles y aun así salían en el selector.'] },
     mail: { repo: 'thunderbird-modern-theme', tech: 'CSS y JavaScript', title: 'Thunderbird, pero agradable de ver',
         imageAlt: 'Thunderbird en macOS con el tema: bandeja de entrada y una conversación abierta, con datos de ejemplo',
-        text: ['Un tema que le cambia la cara al correo: lista limpia, buscador arriba, etiquetas de color y una ventana para redactar sin tanto recuadro.'] },
+        text: ['Moví el buscador a la parte superior, simplifiqué la lista de mensajes y añadí etiquetas de color. También rediseñé la ventana de redacción para poder ver el borrador y la bandeja de entrada al mismo tiempo.'] },
     wifi: { repo: 'arkon_data', tech: 'FastAPI, PostGIS y Docker', title: 'WiFi gratis en Ciudad de México',
-        text: ['Una API a la que le das una ubicación y te devuelve los puntos de acceso públicos más cercanos, ordenados por distancia.'] },
+        text: ['Creé una API para encontrar puntos de WiFi público cerca de cualquier ubicación en Ciudad de México. PostGIS calcula la distancia en metros y ordena los resultados. También puedes filtrar por alcaldía e importar puntos desde CSV o Excel.'] },
   },
   demos: {
     apply: 'Aplicar el arreglo',
     undo: 'Quitar el arreglo',
     keyboard: {
       tablet: 'La tableta trae', keyboard: 'El teclado dice', more: 'es mayor que', less: 'es menor que',
-      loop: ['Actualizando teclado', 'Desconectado', 'Actualizando teclado', 'Desconectado'],
+      loop: ['Actualizando teclado…', 'Desconectado. Reintentando…'],
     },
     switcher: { ghosts: 'Selector de ventanas con siete recuadros, cuatro de ellos vacíos', clean: 'Selector de ventanas con las tres ventanas reales' },
-    map: { move: 'Cambiar de lugar', alt: 'Mapa de ejemplo: desde el punto elegido salen líneas a los cuatro puntos de WiFi más cercanos, numerados por distancia' },
+    map: { move: 'Cambiar de lugar', sample: 'Mapa de ejemplo', alt: 'Mapa de ejemplo: desde el punto elegido salen líneas a los cuatro puntos de WiFi más cercanos, numerados por distancia' },
   },
-  footer: { call: '¿Hablamos?', open: 'Estoy abierto a trabajo remoto como ingeniero backend o cloud.' },
+  footer: { call: '¿Hablamos?', copy: 'Copiar correo', copied: '¡Copiado!', failed: 'Selecciona el correo para copiarlo', top: 'Volver arriba', open: 'Estoy abierto a trabajo remoto como ingeniero backend o cloud.' },
   about: {
     tools: {
-      heading: 'Con qué trabajo',
+      heading: 'Habilidades',
       groups: [
         ['Backend', 'Java, Spring Boot, Hibernate, APIs REST, GraphQL, microservicios'],
         ['Nube', 'AWS (EC2, S3, Lambda, SQS, IAM), Terraform, Docker, Kubernetes, GitHub Actions'],
@@ -85,59 +94,68 @@ const es = {
 
 const en = {
   cvFile: 'Andres-Galvis-CV-EN.pdf',
-  nav: { label: 'Sections', work: 'Experience', projects: 'Projects', contact: 'Contact' },
+  nav: {
+    label: 'Sections', work: 'Experience', projects: 'Projects', skills: 'Skills', contact: 'Contact',
+    light: 'Switch to light mode', dark: 'Switch to dark mode', close: 'Close', skip: 'Skip to experience',
+  },
   hero: {
-    statement: 'Senior backend and cloud engineer, based in Bogotá.',
-    now: 'I’ve spent more than five years building Java and Spring Boot services on AWS. Today I’m at AgileEngine working on Mark43, a platform used by law-enforcement agencies, where I lead security for login and access control.',
-    cv: 'Résumé (PDF)',
+    statement: 'Senior Backend & Cloud Engineer',
+    now: 'I’ve spent over five years building Java and Spring Boot services on AWS. At AgileEngine, I lead security work on authentication and access control for Mark43.',
+    cv: 'Résumé', email: 'Email',
+    view: 'View original photo',
+    drawing: 'Illustration of Andrés in front of Monserrate and downtown Bogotá',
     photoAlt: 'Andrés in a blue plaid shirt, sitting on a stone wall in front of an old domed building',
   },
   experience: {
-    heading: 'Where I’ve worked',
+    heading: 'Experience', expand: 'Expand all', collapse: 'Collapse all',
     jobs: [
-      { company: 'AgileEngine', client: 'for Mark43', title: 'Software Engineer', place: 'remote', period: 'Jun 2026 to now',
-        text: 'Mark43 is a public-safety platform for law-enforcement agencies. I lead security hardening across authentication and access control, and maintain Java backend services. I also build React and Redux screens on top of the APIs and run workloads on AWS and Kubernetes.' },
-      { company: 'Digital Profit', client: 'for Seguros Bolívar', title: 'Software Engineer', place: 'Bogotá', period: 'Feb to Jul 2026',
-        text: 'Full-stack on El Libertador, one of the insurer’s core policy platforms. I moved the heavy work into asynchronous pipelines with Lambda, SQS and S3, kept the infrastructure in Terraform, and added observability with CloudWatch.' },
-      { company: 'Bioagrícola del Llano', title: 'Full-Stack / Backend Engineer', place: 'remote', period: 'Jan 2023 to Feb 2026',
-        text: 'Three years on the Spring Boot microservices that carry the core business logic. I cut API response times by reworking the data model and the queries, brought GraphQL into internal services so they stopped over-fetching, and made deployments steadier with versioning and automated tests.' },
-      { company: 'JalaSoft', title: 'DevOps / Cloud Engineer', place: 'remote', period: 'Sep 2022 to Feb 2023',
-        text: 'CI/CD pipelines in GitHub Actions for React, Python and Spring Boot applications, and Terraform modules that brought down deployment time and infrastructure cost on AWS.' },
+      { company: 'AgileEngine', client: 'for Mark43', title: 'Software Engineer', place: 'remote', period: 'Jun 2026 – Present',
+        text: 'Mark43 is a public-safety platform for law-enforcement agencies. I lead work to make sign-in and access controls more secure. I also maintain Java services, build interfaces in React and Redux, and run applications on AWS and Kubernetes.' },
+      { company: 'Digital Profit', client: 'for Seguros Bolívar', title: 'Software Engineer', place: 'Bogotá', period: 'Feb – Jul 2026',
+        text: 'I worked across the stack on El Libertador, an insurance policy platform. I moved time-consuming tasks into asynchronous pipelines with Lambda, SQS and S3, defined infrastructure in Terraform, and added monitoring with CloudWatch.' },
+      { company: 'Bioagrícola del Llano', title: 'Full-Stack / Backend Engineer', place: 'remote', period: 'Jan 2023 – Feb 2026',
+        text: 'I spent three years building Spring Boot microservices. I cut API response times by redesigning the data model and queries, used GraphQL to limit how much data internal services fetched, and made deployments more reliable with versioning and automated tests.' },
+      { company: 'JalaSoft', title: 'DevOps / Cloud Engineer', place: 'remote', period: 'Sep 2022 – Feb 2023',
+        text: 'I built CI/CD pipelines in GitHub Actions for React, Python and Spring Boot applications. My Terraform modules reduced deployment time and infrastructure costs on AWS.' },
     ],
     earlier: [
-      { company: 'SkillNet IT Experts', title: 'Backend Developer', period: 'Aug to Oct 2022' },
-      { company: 'Roland Impresores', title: 'Full-Stack Developer', period: 'May 2021 to Jul 2022' },
+      { company: 'SkillNet IT Experts', title: 'Backend Developer', period: 'Aug – Oct 2022' },
+      { company: 'Roland Impresores', title: 'Full-Stack Developer', period: 'May 2021 – Jul 2022' },
     ],
   },
   projects: {
-    heading: 'Things I’ve fixed',
-    intro: 'When something I use every day bothers me, I end up opening it. These ones are public.',
+    heading: 'Projects', more: 'More on GitHub', preview: 'Enlarge screenshot',
+    others: [
+      ['workLinker-Back', 'WorkLinker', 'An API for posting and browsing job openings.', 'Java, Spring Boot, JPA'],
+      ['tf-aws-ci-homework', 'AWS network', 'A Terraform setup for a VPC, a public subnet and an EC2 instance.', 'Terraform, AWS'],
+      ['chat-socket', 'Real-time chat', 'Live messages, an online user list and typing indicators.', 'React, Socket.IO'],
+    ],
     keyboard: { repo: 'redmi-pad-pro-keyboard-fix', tech: 'Python', title: 'A keyboard that disconnected every 30 seconds',
         text: ['I paired a Redmi Pad 2 Pro keyboard with a Redmi Pad Pro. The tablet thought it was out of date, tried to flash the wrong firmware, failed, and started over.',
           'I changed the version number inside the official firmware and fixed its CRC. Now the tablet logs “Keyboard unnecessary upgrade” and leaves it alone, no root needed.'] },
-    switcher: { repo: 'alt-tab-libre', tech: 'Swift, macOS', title: 'The last free AltTab',
+    switcher: { repo: 'alt-tab-libre', tech: 'Swift, macOS', title: 'AltTab without the ghost windows',
         text: ['AltTab moved several features to its paid version, and the last fully free release was no longer available to download. I maintain a fork of that release, 10.12.0.',
           'I also got rid of its ghost windows: the invisible ones some apps leave behind, which still showed up in the switcher.'] },
     mail: { repo: 'thunderbird-modern-theme', tech: 'CSS and JavaScript', title: 'Thunderbird, but nice to look at',
         imageAlt: 'Thunderbird on macOS with the theme: an inbox and an open conversation, with sample data',
-        text: ['A theme that gives the mail client a new face: a clean message list, search at the top, colored tags, and a compose window without all the boxes.'] },
-    wifi: { repo: 'arkon_data', tech: 'FastAPI, PostGIS and Docker', title: 'Free WiFi in Mexico City',
-        text: ['An API that takes a location and returns the closest public access points, sorted by distance.'] },
+        text: ['I moved search to the top, simplified the message list and added color-coded tags. I also redesigned the compose window so the draft stays in view alongside the inbox.'] },
+    wifi: { repo: 'arkon_data', tech: 'FastAPI, PostGIS and Docker', title: 'Finding free WiFi in Mexico City',
+        text: ['I built an API that finds the closest public WiFi hotspots to any point in Mexico City. PostGIS calculates the distance in meters and sorts the results. You can also filter by borough or import locations from CSV and Excel files.'] },
   },
   demos: {
     apply: 'Apply the fix',
     undo: 'Undo the fix',
     keyboard: {
       tablet: 'The tablet has', keyboard: 'The keyboard says', more: 'is greater than', less: 'is less than',
-      loop: ['Updating keyboard', 'Disconnected', 'Updating keyboard', 'Disconnected'],
+      loop: ['Updating keyboard…', 'Disconnected. Retrying…'],
     },
     switcher: { ghosts: 'Window switcher with seven tiles, four of them empty', clean: 'Window switcher with only the three real windows' },
-    map: { move: 'Try another spot', alt: 'Sample map: lines run from the chosen spot to the four closest WiFi points, numbered by distance' },
+    map: { move: 'Try another spot', sample: 'Sample map', alt: 'Sample map: lines run from the chosen spot to the four closest WiFi points, numbered by distance' },
   },
-  footer: { call: 'Let’s talk', open: 'I’m open to remote backend or cloud engineering work.' },
+  footer: { call: 'Let’s talk', copy: 'Copy email', copied: 'Copied!', failed: 'Select the address to copy it', top: 'Back to top', open: 'I’m open to remote backend or cloud engineering work.' },
   about: {
     tools: {
-      heading: 'What I work with',
+      heading: 'Skills',
       groups: [
         ['Backend', 'Java, Spring Boot, Hibernate, REST APIs, GraphQL, microservices'],
         ['Cloud', 'AWS (EC2, S3, Lambda, SQS, IAM), Terraform, Docker, Kubernetes, GitHub Actions'],
@@ -181,10 +199,8 @@ export function LangProvider({ children }) {
     try { localStorage.setItem('lang', lang) } catch { /* noop */ }
   }, [lang])
 
-  const toggle = () => setLang((l) => (l === 'es' ? 'en' : 'es'))
-
   return (
-    <LangContext.Provider value={{ lang, setLang, toggle, t: dictionaries[lang] }}>
+    <LangContext.Provider value={{ lang, setLang, t: dictionaries[lang] }}>
       {children}
     </LangContext.Provider>
   )

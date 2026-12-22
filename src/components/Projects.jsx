@@ -1,45 +1,56 @@
 import { useLang } from '../i18n'
 import { GITHUB, asset } from '../links'
 import { KeyboardDemo, MapDemo, SwitcherDemo } from './Demos'
+import { External, Icon, ImageViewer } from './UI'
+import './projects.css'
 
-/* Solo repos públicos. Los textos están en i18n.jsx. */
-function Story({ p, className = '' }) {
+function Story({ project, children }) {
   return (
-    <div className={`max-w-[33em] ${className}`}>
-      <h3 className="text-[clamp(1.5rem,2.5vw,2rem)] font-bold leading-[1.1] tracking-[-0.025em]">{p.title}</h3>
-      {p.text.map((par) => <p key={par} className="mt-3">{par}</p>)}
-      <p className="mt-3">
-        <a className="font-bold" href={`${GITHUB}/${p.repo}`} target="_blank" rel="noopener noreferrer">{p.repo}</a>
-        <span className="text-mut">, {p.tech}</span>
-      </p>
-    </div>
+    <article aria-labelledby={project.repo}>
+      {children}
+      <p className="tech mono">{project.tech}</p>
+      <h3 id={project.repo}>{project.title}</h3>
+      {project.text.map(par => <p key={par}>{par}</p>)}
+      <External className="repo text-action" href={`${GITHUB}/${project.repo}`}>
+        {project.repo} <Icon name="arrow" size={16} />
+      </External>
+    </article>
   )
 }
 
 export default function Projects() {
   const { t } = useLang()
-  const { heading, intro, keyboard, switcher, mail, wifi } = t.projects
+  const { heading, more, preview, keyboard, switcher, mail, wifi, others } = t.projects
+  const screenshot = asset('assets/thunderbird-theme.webp')
   return (
-    <section id="projects" className="scroll-mt-10">
-      <h2 className="title">{heading}</h2>
-      <p className="mt-4 max-w-[33em] text-[1.15rem]">{intro}</p>
-
-      <div className="mt-12 space-y-20 lg:space-y-28">
-        <article className="grid grid-cols-1 items-center gap-x-14 gap-y-7 lg:grid-cols-[1.35fr_1fr]">
-          <KeyboardDemo />
-          <Story p={keyboard} />
-        </article>
-
-        <div className="grid grid-cols-1 gap-x-10 gap-y-20 lg:grid-cols-2 lg:grid-rows-[1fr_auto] lg:gap-y-0">
-          <article className="lg:row-span-2 lg:grid lg:grid-rows-subgrid"><SwitcherDemo /><Story p={switcher} className="mt-7" /></article>
-          <article className="lg:row-span-2 lg:grid lg:grid-rows-subgrid"><MapDemo /><Story p={wifi} className="mt-7" /></article>
-        </div>
-
-        <article className="grid grid-cols-1 items-center gap-x-14 gap-y-7 lg:grid-cols-[1.35fr_1fr]">
-          <img src={asset('assets/thunderbird-theme.webp')} alt={mail.imageAlt} width="1400" height="884" loading="lazy" className="h-auto w-full" />
-          <Story p={mail} />
-        </article>
+    <section id="projects" aria-labelledby="projects-heading">
+      <div className="section-head">
+        <h2 id="projects-heading" className="title">{heading}</h2>
+        <External href={GITHUB} className="text-action">{more} <Icon name="arrow" size={16} /></External>
       </div>
+      <div className="stories">
+        <Story project={wifi}><MapDemo /></Story>
+        <Story project={keyboard}><KeyboardDemo /></Story>
+        <Story project={switcher}><SwitcherDemo /></Story>
+        <Story project={mail}>
+          <ImageViewer className="demo thunderbird" src={screenshot} label={preview} alt={mail.imageAlt}>
+            <img src={screenshot} alt={mail.imageAlt} width="1400" height="884" loading="lazy" />
+            <span className="demo-action"><Icon name="zoom" size={17} />{preview}</span>
+          </ImageViewer>
+        </Story>
+      </div>
+      <ul className="other-projects">
+        {others.map(([repo, name, description, tech]) => (
+          <li key={repo}>
+            <External href={`${GITHUB}/${repo}`}>
+              <strong>{name}</strong>
+              <span>{description}</span>
+              <span className="mono">{tech}</span>
+              <Icon name="arrow" />
+            </External>
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }
