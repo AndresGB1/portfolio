@@ -1,86 +1,82 @@
 @import "tailwindcss";
 
-/* Paleta: tinta neutra + un solo acento ámbar.
-   Se redefinen los tokens de Tailwind para reskinear todo el sitio
-   sin tocar las clases de cada componente. */
-@theme {
-  /* Neutros */
-  --color-slate-950: #050607;
-  --color-slate-900: #0a0b0d;
-  --color-slate-800: #121417;
-  --color-slate-700: #212429;
-  --color-slate-600: #31353b;
-  --color-slate-500: #6b7078;
-  --color-slate-400: #969ba2;
-  --color-slate-300: #c5cad0;
-  --color-slate-200: #e2e5e9;
-  --color-slate-100: #f1f3f5;
+/* Los mismos colores de la portada del perfil de GitHub: tinta azul,
+   azul para el rol y ámbar para lo que se mueve o se puede tocar.
+   Sigue el modo claro u oscuro del sistema. */
+:root {
+  color-scheme: dark light;
+  --bg: #0b1220;
+  --surface: #121c30;
+  --line: #24334f;
+  --ink: #eef3fb;
+  --soft: #c6d2e4;
+  --mut: #9aabc5;
+  --role: #8bb9ff;
+  --accent: #ffb454;
+  --cell: #24365a;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f5f8fc;
+    --surface: #ffffff;
+    --line: #d3deec;
+    --ink: #0f1b30;
+    --soft: #2f3f59;
+    --mut: #51617a;
+    --role: #1d5fd1;
+    --accent: #a85507;
+    --cell: #d5e2f4;
+  }
+}
 
-  /* Acento único (ámbar) — blue-* y purple-* colapsan al mismo tono
-     para eliminar el degradado azul→morado de plantilla */
-  --color-blue-300: #f6c983;
-  --color-blue-400: #efad52;
-  --color-blue-500: #e2932c;
-  --color-blue-600: #c87d1c;
-  --color-purple-300: #f6c983;
-  --color-purple-400: #efad52;
-  --color-purple-500: #e2932c;
-  --color-purple-600: #c87d1c;
-
-  /* Estado "Actual": verde apagado, que no compita con el acento */
-  --color-green-400: #8fbf8a;
-  --color-green-500: #6f9f6a;
+@theme inline {
+  --font-sans: "Schibsted Grotesk", system-ui, -apple-system, sans-serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-mut: var(--mut);
+  --color-role: var(--role);
+  --color-accent: var(--accent);
 }
 
 @layer base {
-  html { scroll-behavior: smooth; }
-
   body {
-    background-color: #0a0b0d;
-    color: #c5cad0;
-    min-height: 100vh;
-    margin: 0;
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--soft);
+    font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
   }
-
-  ::selection { background: #e2932c; color: #0a0b0d; }
+  h1, h2, h3, h4 { color: var(--ink); text-wrap: balance; }
+  p, li { text-wrap: pretty; }
+  ::selection { background: #ffb454; color: #0b1220; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  button { cursor: pointer; }
 }
 
 @layer components {
-  .section-container {
-    @apply max-w-6xl mx-auto px-6 py-24;
-  }
-
-  /* Antes: degradado azul→morado. Ahora: acento sólido. */
-  .gradient-text {
-    color: #efad52;
-  }
-
-  /* Superficie plana con borde fino en vez de degradado + blur */
-  .card-gradient {
-    background-color: #101215;
-  }
-
-  .btn-primary {
-    @apply px-6 py-3 rounded-lg font-semibold transition-colors duration-200;
-    background-color: #e2932c;
-    color: #0a0b0d;
-  }
-  .btn-primary:hover { background-color: #efad52; }
-
-  .skill-badge {
-    @apply px-4 py-2 rounded-full text-sm font-medium transition-colors duration-200
-           bg-slate-800 border border-slate-700 hover:border-slate-600;
-  }
+  .wrap { @apply mx-auto w-full max-w-[1080px] px-5 sm:px-8; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 font-semibold transition-colors; }
+  .btn-primary { background: #ffb454; color: #14100a; }
+  .btn-primary:hover { background: #ffc67d; }
+  .btn-quiet { @apply border border-line text-ink hover:border-mut; }
+  .link { @apply text-ink underline decoration-line underline-offset-4 transition-colors hover:text-accent hover:decoration-accent; }
+  .field { @apply w-full rounded-lg border border-line bg-surface px-4 py-3 text-ink placeholder:text-mut; }
 }
 
-/* Si el sistema pide menos movimiento, nada queda oculto esperando una animación */
+/* Diagrama de eventos */
+.node { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+.node-text { fill: var(--ink); font: 600 17px var(--font-sans); text-anchor: middle; }
+.wire { fill: none; stroke: var(--line); stroke-width: 2; }
+.dot { fill: var(--accent); }
+.cell { fill: var(--cell); animation: cell 2.4s ease-in-out infinite; }
+@keyframes cell { 0%, 70%, 100% { fill: var(--cell); } 20% { fill: var(--accent); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-  [style*="opacity: 0"] { opacity: 1 !important; }
+  .cell { animation: none; }
+  .dot { display: none; }
 }

@@ -1,167 +1,65 @@
-import { motion } from 'framer-motion'
+import { ArrowUpRight } from 'lucide-react'
 import { useLang } from '../i18n'
-import { useInView } from 'framer-motion'
-import { useRef } from 'react'
-import { ExternalLink, Github, Cloud, Server, Globe } from 'lucide-react'
+import { GITHUB, asset } from '../links'
+import Section from './Section'
 
-const projectMeta = [
-  { image: '☁️', icon: Cloud, technologies: ['AWS', 'Terraform', 'EC2', 'S3', 'Lambda', 'IAM'] },
-  { image: '⚙️', icon: Server, technologies: ['Java', 'Spring Boot', 'Docker', 'REST API', 'MySQL'] },
+/* Repos públicos. El texto de cada uno está en i18n.jsx, con la misma clave. */
+const FEATURED = { key: 'thunderbird', repo: 'thunderbird-modern-theme', tech: 'CSS, JavaScript' }
+const OTHERS = [
+  { key: 'alttab', repo: 'alt-tab-libre', tech: 'Swift' },
+  { key: 'redmi', repo: 'redmi-pad-pro-keyboard-fix', tech: 'Python' },
+  { key: 'wifi', repo: 'arkon_data', tech: 'FastAPI, PostGIS, Docker' },
 ]
 
-const containerVariants = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.2,
-    },
-  },
-}
-
-const itemVariants = {
-  hidden: { y: 30 },
-  visible: { y: 0 },
+function RepoLink({ repo, name, children }) {
+  return (
+    <a
+      href={`${GITHUB}/${repo}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${children}: ${name}`}
+      className="link inline-flex items-center gap-1 font-medium"
+    >
+      {children}
+      <ArrowUpRight size={17} aria-hidden="true" />
+    </a>
+  )
 }
 
 export default function Projects() {
   const { t } = useLang()
-  const projects = t.projects.items.map((p, i) => ({ ...p, ...projectMeta[i] }))
-  const ref = useRef(null)
-  const isInView = useInView(ref, { once: true, margin: '-100px' })
+  const text = t.projects.items
+  const main = text[FEATURED.key]
 
   return (
-    <section id="projects" className="py-20 relative">
-      {/* Background decoration */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl" />
-        <div className="absolute top-1/4 right-0 w-64 h-64 bg-purple-500/5 rounded-full blur-3xl" />
+    <Section id="projects" title={t.projects.heading} intro={t.projects.sub}>
+      <article className="grid items-center gap-8 md:grid-cols-[1.45fr_1fr] md:gap-12">
+        <img
+          src={asset('assets/thunderbird-theme.webp')}
+          alt={main.imageAlt}
+          width="1400"
+          height="884"
+          loading="lazy"
+          className="h-auto w-full rounded-xl"
+        />
+        <div>
+          <h3 className="text-2xl font-bold tracking-tight">{main.title}</h3>
+          <p className="mt-3 leading-relaxed">{main.description}</p>
+          <p className="mt-3 text-mut">{FEATURED.tech}</p>
+          <p className="mt-5"><RepoLink repo={FEATURED.repo} name={main.title}>{t.projects.code}</RepoLink></p>
+        </div>
+      </article>
+
+      <div className="mt-14 grid gap-10 border-t border-line pt-10 md:grid-cols-3">
+        {OTHERS.map(({ key, repo, tech }) => (
+          <article key={key} className="flex flex-col items-start">
+            <h3 className="text-xl font-bold tracking-tight">{text[key].title}</h3>
+            <p className="mt-3 leading-relaxed">{text[key].description}</p>
+            <p className="mb-5 mt-3 text-mut">{tech}</p>
+            <p className="mt-auto"><RepoLink repo={repo} name={text[key].title}>{t.projects.code}</RepoLink></p>
+          </article>
+        ))}
       </div>
-
-      <div className="section-container relative z-10" ref={ref}>
-        <motion.div
-          initial={{ y: 20 }}
-          animate={isInView ? { y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            <span className="gradient-text">{t.projects.heading}</span>
-          </h2>
-          <p className="text-slate-400 text-lg max-w-2xl mx-auto">
-            {t.projects.sub}
-          </p>
-        </motion.div>
-
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate={isInView ? 'visible' : 'hidden'}
-          className="grid md:grid-cols-2 gap-8"
-        >
-          {projects.map((project, index) => (
-            <motion.div
-              key={index}
-              variants={itemVariants}
-              className="group"
-            >
-              <div className="card-gradient rounded-2xl overflow-hidden border border-slate-700/50 hover:border-slate-600/50 transition-all duration-300 h-full flex flex-col">
-                {/* Project Header */}
-                <div className="p-6 pb-4">
-                  <div className="flex items-start justify-between mb-4">
-                    <div className="flex items-center gap-3">
-                      <span className="text-4xl">{project.image}</span>
-                      <div>
-                        <span className="text-xs font-medium text-blue-400 uppercase tracking-wider">
-                          {project.category}
-                        </span>
-                        <h3 className="text-xl font-bold text-white">{project.title}</h3>
-                      </div>
-                    </div>
-                    <project.icon className="text-slate-600 group-hover:text-blue-400 transition-colors" size={24} />
-                  </div>
-                  
-                  <p className="text-slate-400 mb-4">
-                    {project.description}
-                  </p>
-
-                  {/* Highlights */}
-                  <ul className="space-y-2 mb-4">
-                    {project.highlights.map((highlight, i) => (
-                      <li key={i} className="text-sm text-slate-300 flex items-center gap-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-blue-400" />
-                        {highlight}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* Footer */}
-                <div className="mt-auto p-6 pt-4 border-t border-slate-700/50">
-                  {/* Technologies */}
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    {project.technologies.map((tech, i) => (
-                      <span
-                        key={i}
-                        className="px-3 py-1 rounded-full bg-slate-700/50 text-slate-300 text-xs font-medium"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-
-                  {/* Links */}
-                  {project.links && (
-                    <div className="flex gap-4">
-                      {project.links.demo && (
-                        <motion.a
-                          href={project.links.demo}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex items-center gap-2 text-sm text-slate-400 hover:text-blue-400 transition-colors"
-                          whileHover={{ x: 4 }}
-                        >
-                          <ExternalLink size={16} />
-                          {t.projects.demo}
-                        </motion.a>
-                      )}
-                      {project.links.github && (
-                        <motion.a
-                          href={project.links.github}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex items-center gap-2 text-sm text-slate-400 hover:text-blue-400 transition-colors"
-                          whileHover={{ x: 4 }}
-                        >
-                          <Github size={16} />
-                          {t.projects.code}
-                        </motion.a>
-                      )}
-                    </div>
-                  )}
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
-
-        {/* GitHub CTA */}
-        <motion.div
-          initial={{ y: 20 }}
-          animate={isInView ? { y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.8 }}
-          className="text-center mt-12"
-        >
-          <a
-            href="https://github.com/AndresGB1"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-slate-600 text-slate-300 hover:border-blue-400 hover:text-white transition-all duration-300"
-          >
-            <Github size={20} />
-            {t.projects.more}
-          </a>
-        </motion.div>
-      </div>
-    </section>
+    </Section>
   )
 }

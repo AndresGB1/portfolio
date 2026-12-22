@@ -1,129 +1,68 @@
-import { useState, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { Menu, X, Languages } from 'lucide-react'
-
+import { useState } from 'react'
+import { Menu, X } from 'lucide-react'
 import { useLang } from '../i18n'
+import { asset } from '../links'
 
 export default function Navbar() {
   const { t, lang, toggle } = useLang()
-  const navLinks = [
-    { name: t.nav.home, href: '#home' },
-    { name: t.nav.skills, href: '#skills' },
-    { name: t.nav.experience, href: '#experience' },
-    { name: t.nav.projects, href: '#projects' },
-    { name: t.nav.contact, href: '#contact' },
+  const [open, setOpen] = useState(false)
+  const links = [
+    [t.nav.experience, '#experience'],
+    [t.nav.projects, '#projects'],
+    [t.nav.skills, '#skills'],
+    [t.nav.contact, '#contact'],
   ]
-  const [isScrolled, setIsScrolled] = useState(false)
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50)
-    }
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
+  const langButton = (
+    <button
+      type="button"
+      onClick={toggle}
+      aria-label={lang === 'es' ? 'Switch to English' : 'Cambiar a español'}
+      className="text-mut transition-colors hover:text-ink"
+    >
+      {lang === 'es' ? 'English' : 'Español'}
+    </button>
+  )
+  const cv = (
+    <a href={asset(t.cvFile)} target="_blank" rel="noopener noreferrer" className="btn btn-primary px-4 py-2 text-sm">
+      {t.nav.cv}
+    </a>
+  )
 
   return (
-    <motion.nav
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled ? 'bg-slate-900/95 backdrop-blur-md shadow-lg' : 'bg-transparent'
-      }`}
-    >
-      <div className="max-w-6xl mx-auto px-6 py-4">
-        <div className="flex items-center justify-between">
-          <motion.a
-            href="#home"
-            className="text-2xl font-bold gradient-text"
-            whileHover={{ scale: 1.05 }}
-          >
-            AG
-          </motion.a>
+    <header className="sticky top-0 z-50 border-b border-line bg-bg">
+      <nav className="wrap flex h-16 items-center justify-between" aria-label={t.nav.label}>
+        <a href="#home" className="text-lg font-bold text-ink">Andrés Galvis</a>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <motion.a
-                key={link.name}
-                href={link.href}
-                className="text-slate-300 hover:text-white transition-colors relative group"
-                whileHover={{ y: -2 }}
-              >
-                {link.name}
-                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-400 to-purple-400 transition-all duration-300 group-hover:w-full" />
-              </motion.a>
-            ))}
-            <button
-              onClick={toggle}
-              aria-label={lang === 'es' ? 'Switch to English' : 'Cambiar a español'}
-              className="flex items-center gap-1.5 text-sm text-slate-400 hover:text-white transition-colors"
-            >
-              <Languages size={16} />
-              {lang === 'es' ? 'EN' : 'ES'}
-            </button>
-            <motion.a
-              href={`/portfolio/${t.cvFile}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-primary text-sm"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              {t.nav.cv}
-            </motion.a>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <button
-            className="md:hidden text-white"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          >
-            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+        <div className="hidden items-center gap-7 md:flex">
+          {links.map(([name, href]) => (
+            <a key={href} href={href} className="text-soft transition-colors hover:text-ink">{name}</a>
+          ))}
+          {langButton}
+          {cv}
         </div>
 
-        {/* Mobile Navigation */}
-        <AnimatePresence>
-          {mobileMenuOpen && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              className="md:hidden mt-4 pb-4"
-            >
-              <div className="flex flex-col gap-4">
-                {navLinks.map((link) => (
-                  <a
-                    key={link.name}
-                    href={link.href}
-                    className="text-slate-300 hover:text-white transition-colors"
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
-                    {link.name}
-                  </a>
-                ))}
-                <button
-                  onClick={toggle}
-                  className="flex items-center gap-1.5 text-slate-400 hover:text-white transition-colors"
-                >
-                  <Languages size={16} />
-                  {lang === 'es' ? 'English' : 'Español'}
-                </button>
-                <a
-                  href={`/portfolio/${t.cvFile}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-primary text-sm text-center"
-                >
-                  {t.nav.cv}
-                </a>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
-    </motion.nav>
+        <button
+          type="button"
+          className="-mr-2 p-2 text-ink md:hidden"
+          aria-expanded={open}
+          aria-controls="menu"
+          aria-label={open ? t.nav.close : t.nav.open}
+          onClick={() => setOpen(!open)}
+        >
+          {open ? <X size={24} /> : <Menu size={24} />}
+        </button>
+      </nav>
+
+      {open && (
+        <div id="menu" className="border-t border-line md:hidden">
+          <div className="wrap flex flex-col items-start gap-1 py-4">
+            {links.map(([name, href]) => (
+              <a key={href} href={href} onClick={() => setOpen(false)} className="w-full py-2.5 text-lg text-ink">{name}</a>
+            ))}
+            <div className="mt-3 flex w-full items-center justify-between">{langButton}{cv}</div>
+          </div>
+        </div>
+      )}
+    </header>
   )
 }

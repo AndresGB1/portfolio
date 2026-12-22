@@ -7,22 +7,18 @@ import Projects from './components/Projects'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 
-function App() {
+export default function App() {
   return (
     <LangProvider>
-    <div className="min-h-screen">
       <Navbar />
       <main>
         <Hero />
-        <Skills />
         <Experience />
         <Projects />
+        <Skills />
         <Contact />
       </main>
       <Footer />
-    </div>
     </LangProvider>
   )
 }
-
-export default App
