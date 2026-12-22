@@ -1,29 +1,115 @@
-<!doctype html>
-<html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Andrés Felipe Galvis Bolívar - Senior Backend & Cloud Engineer. Java, Spring Boot, AWS, Kafka, microservicios y APIs REST. 5+ años de experiencia." />
-    <meta name="author" content="Andrés Felipe Galvis Bolívar" />
-    <meta name="theme-color" content="#f9f7f1" />
-    <meta property="og:type" content="profile" />
-    <meta property="og:title" content="Andrés Galvis | Senior Backend & Cloud Engineer" />
-    <meta property="og:description" content="Java, Spring Boot, AWS, Kafka. 5+ years building backend services." />
-    <meta property="og:url" content="https://andresgb1.github.io/portfolio/" />
-    <meta property="og:image" content="https://andresgb1.github.io/portfolio/assets/profile/andres-galvis.jpg" />
-    <script>
-      const root = document.documentElement
-      try {
-        const theme = localStorage.getItem('portfolio-theme')
-        if (theme === 'light' || theme === 'dark') root.dataset.theme = theme
-      } catch {}
-      root.dataset.mode = root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
-    </script>
-    <title>Andrés Galvis | Senior Backend & Cloud Engineer</title>
-  </head>
-  <body id="top">
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<!DOCTYPE html>
+<html lang="es" class="night">
+<head>
+<meta charset="utf-8">
+<title>Andrés Galvis | Senior Backend & Cloud Engineer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Andrés Galvis, Senior Backend & Cloud Engineer in Bogotá. Java, Spring Boot and AWS, shown as a city where every taxi is a request.">
+<meta name="author" content="Andrés Felipe Galvis Bolívar">
+<meta name="theme-color" content="#2f4e44">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Andrés Galvis | Senior Backend & Cloud Engineer">
+<meta property="og:description" content="My work is mostly invisible, so I turned it into a city. Every taxi is a request.">
+<meta property="og:url" content="https://andresgb1.github.io/portfolio/">
+<meta property="og:image" content="https://andresgb1.github.io/portfolio/ciudad.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://andresgb1.github.io/portfolio/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/src/site.css">
+<script>try{const l=localStorage.getItem('lang')||(/^es/i.test(navigator.language)?'es':'en');document.documentElement.lang=l==='es'?'es':'en'}catch{}</script>
+</head>
+<body>
+<canvas id="city" aria-hidden="true"></canvas>
+<div id="tag" aria-hidden="true"></div>
+
+<header>
+  <a class="me" href="#inicio">Andrés Galvis</a>
+  <div class="bar"><nav aria-label="Secciones / Sections">
+    <i id="cab" aria-hidden="true"></i>
+    <a href="#mark43">AgileEngine</a><a href="#bolivar">Digital Profit</a><a href="#bioagricola">Bioagrícola</a><a href="#jalasoft">JalaSoft</a>
+    <a href="#taller"><span lang="es">Taller</span><span lang="en">Workshop</span></a>
+    <a href="#estudios"><span lang="es">Herramientas</span><span lang="en">Tools</span></a>
+    <a href="#contacto"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
+  </nav>
+  <button id="lang" class="plain"><span lang="es">English</span><span lang="en">Español</span></button></div>
+</header>
+
+<main>
+<section id="inicio"><div>
+  <h1>Andrés Galvis</h1>
+  <p class="big"><span lang="es">Ingeniero de backend y cloud en Bogotá.</span><span lang="en">Backend and cloud engineer in Bogotá.</span></p>
+  <p><span lang="es">Mi trabajo casi nunca se ve, así que lo volví una ciudad. Cada taxi es una petición. Baja y síguelos: pasan por los lugares donde he trabajado.</span><span lang="en">My work is mostly invisible, so I turned it into a city. Every taxi is a request. Scroll down and follow them through the places I’ve worked.</span></p>
+  <p class="links"><a class="btn" href="#mark43"><span lang="es">Seguir un taxi</span><span lang="en">Follow a taxi</span></a>
+    <a class="cv" href="Andres-Galvis-CV-ES.pdf"><span lang="es">Hoja de vida</span><span lang="en">Résumé</span></a><a href="https://github.com/AndresGB1">GitHub</a><a href="https://www.linkedin.com/in/andres-galvis-bolivar/">LinkedIn</a></p>
+</div></section>
+
+<section id="mark43"><div>
+  <h2>AgileEngine</h2>
+  <p class="who"><span lang="es">Para Mark43, remoto. Desde junio de 2026</span><span lang="en">For Mark43, remote. Since June 2026</span></p>
+  <p><span lang="es">Mark43 es una plataforma de seguridad pública para agencias de policía. Lidero la seguridad del inicio de sesión y el control de acceso: quién entra y quién no. También mantengo servicios en Java y hago pantallas en React.</span><span lang="en">Mark43 is a public-safety platform for law-enforcement agencies. I lead security for sign-in and access control: who gets in and who doesn’t. I also maintain Java services and build screens in React.</span></p>
+  <div class="try"><button id="pirate" class="btn"><span lang="es">Mandar un taxi pirata</span><span lang="en">Send an unlicensed cab</span></button>
+    <p role="status"><span><span lang="es">Pasaron:</span><span lang="en">Let in:</span> <b id="n-ok">0</b></span> <span><span lang="es">Devueltos:</span><span lang="en">Turned back:</span> <b id="n-no">0</b></span></p></div>
+</div></section>
+
+<section id="bolivar"><div>
+  <h2>Digital Profit</h2>
+  <p class="who"><span lang="es">Para Seguros Bolívar, Bogotá. Febrero a julio de 2026</span><span lang="en">For Seguros Bolívar, Bogotá. February to July 2026</span></p>
+  <p><span lang="es">En El Libertador, una plataforma de pólizas, pasé lo más pesado a procesos asíncronos con Lambda, SQS y S3. El taxi suelta el paquete y sigue; las casetas lo atienden aparte, y si llega mucho, salen más.</span><span lang="en">On El Libertador, an insurance policy platform, I moved the heavy work into asynchronous jobs with Lambda, SQS and S3. The taxi drops its parcel and drives on; booths handle it separately, and when a lot arrives, more of them open.</span></p>
+  <div class="try"><button id="flood" class="btn"><span lang="es">Soltar 24 paquetes</span><span lang="en">Drop 24 parcels</span></button>
+    <p role="status"><span><span lang="es">En espera:</span><span lang="en">Waiting:</span> <b id="n-q">0</b></span> <span><span lang="es">Casetas trabajando:</span><span lang="en">Booths working:</span> <b id="n-b">0</b></span></p></div>
+</div></section>
+
+<section id="bioagricola"><div>
+  <h2>Bioagrícola del Llano</h2>
+  <p class="who"><span lang="es">Remoto. Enero de 2023 a febrero de 2026</span><span lang="en">Remote. January 2023 to February 2026</span></p>
+  <p><span lang="es">Tres años con microservicios en Spring Boot. Rediseñé el modelo de datos y las consultas para que las API respondieran más rápido. La diferencia es esta: abrir cajón por cajón, o ir derecho al que es.</span><span lang="en">Three years on Spring Boot microservices. I redesigned the data model and the queries so the APIs answered faster. This is the difference: opening drawer after drawer, or going straight to the right one.</span></p>
+  <div class="try"><button id="index" class="btn" aria-pressed="false"><span class="off"><span lang="es">Arreglar la consulta</span><span lang="en">Fix the query</span></span><span class="on"><span lang="es">Volver a dañarla</span><span lang="en">Break it again</span></span></button>
+    <p role="status"><span><span lang="es">Cajones abiertos para responder:</span><span lang="en">Drawers opened to answer:</span> <b id="n-d">0</b></span></p></div>
+</div></section>
+
+<section id="jalasoft"><div>
+  <h2>JalaSoft</h2>
+  <p class="who"><span lang="es">Remoto. Septiembre de 2022 a febrero de 2023</span><span lang="en">Remote. September 2022 to February 2023</span></p>
+  <p><span lang="es">Automaticé las pruebas y los despliegues con GitHub Actions, y escribí módulos de Terraform que bajaron el tiempo de despliegue y el costo en AWS. Aquí cada versión es un piso más.</span><span lang="en">I automated testing and deployment with GitHub Actions, and wrote Terraform modules that cut deployment time and AWS costs. Here, every release adds a floor.</span></p>
+  <div class="try"><button id="deploy" class="btn"><span lang="es">Desplegar</span><span lang="en">Deploy</span></button>
+    <p role="status"><span><span lang="es">En producción:</span><span lang="en">In production:</span> <b id="n-v">v14</b></span></p></div>
+  <p class="before"><span lang="es">Antes: Backend Developer en SkillNet IT Experts (2022) y Full-Stack Developer en Roland Impresores (2021 a 2022).</span><span lang="en">Before that: Backend Developer at SkillNet IT Experts (2022) and Full-Stack Developer at Roland Impresores (2021 to 2022).</span></p>
+</div></section>
+
+<section id="taller"><div>
+  <h2><span lang="es">El taller</span><span lang="en">The workshop</span></h2>
+  <p><span lang="es">Lo que arreglo por mi cuenta. El código es público.</span><span lang="en">Things I fix on my own time. The code is public.</span></p>
+  <ul>
+    <li><a href="https://github.com/AndresGB1/redmi-pad-pro-keyboard-fix"><b><span lang="es">El teclado que se desconectaba</span><span lang="en">The keyboard that kept dropping</span></b><span lang="es">La tableta quería actualizarlo cada 30 segundos y fallaba. Cambié la versión en el firmware y corregí su CRC.</span><span lang="en">The tablet tried to update it every 30 seconds and failed. I changed the firmware’s version number and fixed its CRC.</span></a></li>
+    <li><a href="https://github.com/AndresGB1/alt-tab-libre"><b><span lang="es">AltTab sin ventanas fantasma</span><span lang="en">AltTab without ghost windows</span></b><span lang="es">Mantengo la última versión libre y le quité las ventanas invisibles. Swift.</span><span lang="en">I maintain the last free release and removed the invisible windows. Swift.</span></a></li>
+    <li><a href="https://github.com/AndresGB1/arkon_data"><b><span lang="es">WiFi gratis en Ciudad de México</span><span lang="en">Free WiFi in Mexico City</span></b><span lang="es">Una API que encuentra los puntos más cercanos. FastAPI y PostGIS.</span><span lang="en">An API that finds the closest hotspots. FastAPI and PostGIS.</span></a></li>
+    <li><a href="https://github.com/AndresGB1/thunderbird-modern-theme"><b><span lang="es">Thunderbird, pero bonito</span><span lang="en">Thunderbird, but nice to look at</span></b><span lang="es">Un tema que limpia la bandeja y la ventana de redactar. CSS.</span><span lang="en">A theme that cleans up the inbox and the compose window. CSS.</span></a></li>
+  </ul>
+</div></section>
+
+<section id="estudios"><div>
+  <h2><span lang="es">Con qué trabajo</span><span lang="en">What I work with</span></h2>
+  <dl>
+    <dt>Backend</dt><dd>Java, Spring Boot, Hibernate, REST, GraphQL</dd>
+    <dt><span lang="es">Nube</span><span lang="en">Cloud</span></dt><dd>AWS, Terraform, Docker, Kubernetes, GitHub Actions</dd>
+    <dt><span lang="es">Datos</span><span lang="en">Data</span></dt><dd>PostgreSQL, MySQL, Redis, Kafka</dd>
+    <dt><span lang="es">Monitoreo</span><span lang="en">Monitoring</span></dt><dd>CloudWatch, Datadog</dd>
+    <dt><span lang="es">También</span><span lang="en">Also</span></dt><dd><span lang="es">React, Python y herramientas de IA</span><span lang="en">React, Python and AI tools</span></dd>
+    <dt><span lang="es">Estudios</span><span lang="en">Education</span></dt><dd><span lang="es">Ingeniería de Sistemas, Universidad El Bosque, con beca (2020 a 2024)</span><span lang="en">BSc in Systems Engineering, Universidad El Bosque, on a scholarship (2020 to 2024)</span></dd>
+    <dt><span lang="es">Inglés</span><span lang="en">English</span></dt><dd>EF SET, 64/100</dd>
+  </dl>
+</div></section>
+
+<section id="contacto"><div>
+  <h2><span lang="es">¿Hablamos?</span><span lang="en">Let’s talk</span></h2>
+  <p><span lang="es">Estoy abierto a trabajo remoto como ingeniero de backend o cloud.</span><span lang="en">I’m open to remote backend or cloud engineering work.</span></p>
+  <p class="mail"><a href="mailto:a.galvisbolivar@gmail.com">a.galvisbolivar@gmail.com</a></p>
+  <p class="links"><button id="copy" class="btn"><span class="off"><span lang="es">Copiar correo</span><span lang="en">Copy email</span></span><span class="on"><span lang="es">Copiado</span><span lang="en">Copied</span></span></button>
+    <a class="cv" href="Andres-Galvis-CV-ES.pdf"><span lang="es">Hoja de vida</span><span lang="en">Résumé</span></a><a href="https://github.com/AndresGB1">GitHub</a><a href="https://www.linkedin.com/in/andres-galvis-bolivar/">LinkedIn</a></p>
+</div></section>
+</main>
+<script type="module" src="/src/main.js"></script>
+</body>
 </html>
