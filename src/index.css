@@ -224,14 +224,13 @@ main > section, .about { border-top: 1px solid var(--ink); padding-block: var(--
 .about dt { padding-right: 12px; }
 .about .mono { padding-top: 3px; color: var(--muted); }
 
-/* The blue check comes from Andrés’s shirt. */
 footer {
-  --stripe: rgb(12 33 62 / .16) 0 68px, transparent 68px 136px;
-  background: repeating-linear-gradient(90deg, var(--stripe)), repeating-linear-gradient(0deg, var(--stripe)), #184372;
+  background: var(--ink);
   padding-block: var(--section-space) 36px;
   color: #fffaf2;
   --hover: #ffbf8e;
 }
+:where([data-mode="dark"]) footer { background: var(--surface); }
 footer h2 { font-size: clamp(3.125rem, 7.5vw, 7rem); line-height: 1; letter-spacing: -.06em; font-weight: 650; }
 footer p { margin-block: 20px 8px; font-size: 1.15rem; }
 .email { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }

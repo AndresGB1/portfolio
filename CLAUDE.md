@@ -8,7 +8,7 @@ Sitio público: https://andresgb1.github.io/portfolio/ (React 19, Vite, Tailwind
 
 ## Dónde está cada cosa
 - `src/i18n.jsx`: todos los textos, en español e inglés. Un cambio va en los dos.
-- `src/index.css`: colores y tipografía local. El tema sigue el sistema hasta que se elige uno en la barra. La tela a cuadros queda en el pie de página. Las demostraciones usan `src/components/projects.css`.
+- `src/index.css`: colores y tipografía local. El tema sigue el sistema hasta que se elige uno en la barra. El pie de página lleva un fondo azul liso en ambos temas. Las demostraciones usan `src/components/projects.css`.
 - `src/links.js`: correo, GitHub y LinkedIn.
 - `src/components/`: `Hero` (portada), `Projects` y `Demos` (los dibujos con botón), `Experience`, `About` (herramientas y estudios), `Footer`.
 - `src/assets/andres-bogota.avif` y `src/assets/andres-bogota-night.avif` son las ilustraciones de la portada. Al pulsar la ilustración se abre la foto original de GitHub (`public/assets/profile/andres-galvis.jpg`).
