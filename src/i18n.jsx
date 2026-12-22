@@ -39,7 +39,6 @@ const es = {
   projects: {
     heading: 'Proyectos', more: 'Más en GitHub', preview: 'Ampliar captura',
     others: [
-      ['workLinker-Back', 'WorkLinker', 'API para publicar y consultar ofertas de empleo.', 'Java, Spring Boot, JPA'],
       ['tf-aws-ci-homework', 'Red en AWS', 'Configuración de una VPC con una subred pública y una instancia EC2.', 'Terraform, AWS'],
       ['chat-socket', 'Chat en tiempo real', 'Mensajes, usuarios conectados y avisos de escritura.', 'React, Socket.IO'],
     ],
@@ -126,7 +125,6 @@ const en = {
   projects: {
     heading: 'Projects', more: 'More on GitHub', preview: 'Enlarge screenshot',
     others: [
-      ['workLinker-Back', 'WorkLinker', 'An API for posting and browsing job openings.', 'Java, Spring Boot, JPA'],
       ['tf-aws-ci-homework', 'AWS network', 'A Terraform setup for a VPC, a public subnet and an EC2 instance.', 'Terraform, AWS'],
       ['chat-socket', 'Real-time chat', 'Live messages, an online user list and typing indicators.', 'React, Socket.IO'],
     ],

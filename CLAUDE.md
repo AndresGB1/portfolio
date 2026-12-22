@@ -16,13 +16,14 @@ Sitio público: https://andresgb1.github.io/portfolio/ (React 19, Vite, Tailwind
 - `public/Andres-Galvis-CV-*.pdf`: las hojas de vida que se descargan.
 
 ## Decisiones (22 dic 2026)
+- **Diseño vigente: el de la ilustración de Bogotá (`e2b35b5`), que el usuario hizo con GPT.** Los dos anteriores de Claude (azul oscuro con ámbar y foto recortada sobre tela a cuadros) no le gustaron: no volver a ellos ni rediseñar sin que lo pida.
+- Portada: fondo crema, azul marino y un acento naranja, con la ilustración a tinta de Andrés frente a Monserrate; de noche, luna y ventanas encendidas.
 - Foto de GitHub en vez de la de LinkedIn: al usuario no le gusta la de LinkedIn.
-- **Que no parezca plantilla ni "vibecodeado"** (lo dijo el usuario de una versión azul oscuro con ámbar). Quedaron por fuera: fondo oscuro con un acento, nombre con dos botones, fila de datos, tarjetas redondeadas, iconos sueltos, diagramas decorativos y el formulario que solo abría el correo.
-- La identidad sale de la foto: la tela de su camisa a cuadros, la piedra de los edificios y el verde del pasto. Letra: Instrument Sans (la Alegreya Sans no le gustó).
-- La tela va casi lisa y sin hilos: la versión con contraste competía con el texto y la foto. El nombre se tiene que leer entero; la cúpula apenas lo toca.
+- **Que no parezca plantilla ni "vibecodeado"** (lo dijo el usuario de la versión azul oscuro con ámbar).
+- Letra: Instrument Sans (la Alegreya Sans no le gustó).
 - La experiencia va antes que los proyectos: es lo que busca quien contrata.
 - La frase de la portada dice qué es, sin eslogan ("I build… and keep them running" no le gustó).
-- Los proyectos se cuentan como historias en primera persona ("Cosas que he arreglado") y el visitante aplica el arreglo con un botón. Los datos de los dibujos (0116, 010b, 0199) son los del README del teclado.
+- Los cuatro proyectos principales se cuentan en primera persona y el visitante aplica el arreglo con un botón. Los datos de los dibujos (0116, 010b, 0199) son los del README del teclado.
 - Los datos de la experiencia salen de las hojas de vida; no inventar cifras.
 - Proyectos: solo repos públicos con enlace. No nombrar los privados.
 - La IA va como "herramientas de IA", no como experto en machine learning.
